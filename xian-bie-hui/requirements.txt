@@ -1,0 +1,7 @@
+Flask>=3.1,<4
+idna==3.22
+faiss-cpu==1.16.1
+sentence-transformers==6.3.0
+openai==3.74.1
+python-dotenv==1.2.4
+pydantic>=2,<3

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ session.csrf }}">
+<title>先別匯！｜大學生防詐學長</title>
+<link rel="stylesheet" href="/static/style.css">
+{% set chosen = request.args.get("style") %}
+{% set skin = chosen if chosen in ("night","poster","original","press") else "press" %}
+{% if skin != "original" %}
+<link rel="stylesheet" href="/static/editions.css">
+<script src="/static/editions.js" defer></script>
+{% endif %}
+<script src="/static/app.js" defer></script>
+</head>
+<body{% if skin != "original" %} data-skin="{{ skin }}"{% endif %}>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM6 11v6q6 4 12 0v-6m4-3v8"/></symbol>
+<symbol id="graph" viewBox="0 0 24 24"><path d="M4 20v-7h3v7Zm7 0V4h3v16Zm7 0V9h3v11Z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M3 5q-1 12 15 16l3-4-5-4-3 2-5-5 2-3-4-5Z"/></symbol>
+</svg>
+<header><div class="bar">
+<a href="#verify" class="logo"><svg><use href="#shield"/></svg>先別匯！</a>
+<nav aria-label="主要功能">
+<a href="#verify"><svg><use href="#search"/></svg>訊息查證</a>
+<a href="#learn"><svg><use href="#book"/></svg>防詐練習</a>
+<a href="#progress"><svg><use href="#graph"/></svg>學習進度</a>
+</nav>
+<a href="https://165.npa.gov.tw/" target="_blank" rel="noopener noreferrer" class="phone"><svg><use href="#phone"/></svg>165 反詐騙<span> ↗</span></a>
+</div></header>
+<main>
+<div class="hero"><div><div class="kicker">大學生防詐學長</div>
+<h1 tabindex="-1">可疑訊息，<mark>先別匯！</mark></h1>
+<p id="intro">貼上訊息或網址，學長陪你找出可疑線索。</p></div>
+{% if skin == "original" %}<img src="/static/detective.svg" alt="" width="320" height="197">{% endif %}</div>
+<section id="verify" class="panel">
+<form id="check">
+<div class="row"><label for="message">想查證的內容</label><button type="button" id="clear" class="link">清除</button></div>
+<div class="entry"><textarea autocomplete="off" spellcheck="false" id="message" maxlength="2000" required placeholder="在這裡貼上可疑的聊天訊息、簡訊或網址…" aria-describedby="privacy"></textarea><small id="counter">0 / 2000</small></div>
+<div class="examples"><span>試試範例</span><button type="button">租屋訂金</button><button type="button">打工求職</button><button type="button">假客服</button></div>
+<div class="bottom"><fieldset><legend>你已經付款了嗎？</legend><div id="payments">
+<label><input type="radio" name="payment" value="not_paid">還沒付款</label>
+<label><input type="radio" name="payment" value="already_paid">已經付款</label>
+<label><input type="radio" name="payment" value="unknown" checked>不確定</label></div></fieldset>
+<button class="primary" type="submit"><svg><use href="#search"/></svg>開始查證</button></div>
+</form></section>
+<section id="learn" class="panel" hidden></section>
+<section id="progress" class="panel" hidden></section>
+<div id="notice" role="status" tabindex="-1"></div>
+<section id="results" class="panel" hidden></section>
+<p id="privacy"><svg><use href="#lock"/></svg>請先遮蔽個資與帳密。{% if config.OPENAI_API_KEY %}AI 模式 · 僅傳送摘要給 OpenAI，可能產生 API 費用。{% else %}本機模式 · AI 未啟用{% endif %}</p>
+<details><summary>資料來源與 AI 使用說明</summary>
+<p>查證使用警政署 165 公開網域清單與闢謠案例。資料可能過期，查無紀錄不代表安全。練習進度保存在匿名工作階段，30 天未活動後於下次訓練寫入時清理。</p>
+<p>啟用 OpenAI 時，只傳送工具摘要、案例主題或練習分類與候選回饋。模型離線時無法判定查證風險，練習仍可使用固定解說。</p></details>
+<noscript>請開啟 JavaScript 使用查證和練習功能。</noscript>
+</main></body></html>
+
+
+

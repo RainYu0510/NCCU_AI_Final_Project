@@ -1,0 +1,1741 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先別匯！｜查證實驗</title>
+<style>
+body{background:#f7f4eb;color:#28251e;font:16px/1.7 system-ui,sans-serif;margin:4% auto;padding:0 4%;max-width:1080px}
+h1,h2{font-family:PMingLiU,serif}h1{border-top:4px double;padding-top:18px;font-size:clamp(32px,5vw,56px);margin:8px 0}
+h2{margin-top:32px;border-bottom:1px solid;padding-bottom:6px}
+b,.incorrect{color:#a72e1e}.correct{color:#18623d}.unknown{color:#77590b}
+.bar{display:flex;height:20px;background:#d6cfc2}.bar i{background:#216549}.bar i+i{background:#ae3929}.bar i+i+i{background:#d6cfc2}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+td,th{padding:10px;border-bottom:1px solid #c8c3b6}
+.scroll{overflow:auto}summary,select{cursor:pointer}select{padding:8px;font:inherit;background:#fffef9}
+details{padding:14px 0;border-bottom:1px solid #ccc6b7}pre{padding:14px;background:#eeeadf;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+@media print{select,details:not([open]){display:none}body{font-size:12px}td,th{padding:4px}}
+</style>
+<b>校園生活誌　／　防詐專題　 ·　實驗紀錄</b>
+<h1>同樣 60 題，三種查證方式</h1>
+<p>30 則風險情境，30 則正常情境。以下為專案自編虛構案例的單次實驗，不代表真實世界辨識率。</p>
+<h2>判定分布</h2><p>綠色為正確，磚紅為錯誤，灰色為未判定。每列分母均為 60。</p>
+<p><strong>純規則</strong>　正確 42　錯誤 18　未判定 0</p>
+<div class="bar"><i style="width:70.0%"></i><i style="width:30.0%"></i><i style="width:0.0%"></i></div>
+<p><strong>純 LLM</strong>　正確 58　錯誤 2　未判定 0</p>
+<div class="bar"><i style="width:96.66666666666667%"></i><i style="width:3.3333333333333335%"></i><i style="width:0.0%"></i></div>
+<p><strong>完整系統</strong>　正確 7　錯誤 2　未判定 51</p>
+<div class="bar"><i style="width:11.666666666666666%"></i><i style="width:3.3333333333333335%"></i><i style="width:85.0%"></i></div>
+<h2>查證表現</h2><div class="scroll"><table><tr><th>組別</th><th>全題正確率</th><th>召回率</th><th>誤報率</th><th>未判定率</th><th>有判定正確率</th><th>中位毫秒</th></tr>
+<tr><th>純規則</th><td>70.0%</td><td>70.0%</td><td>30.0%</td><td>0.0%</td><td>70.0%</td><td>0.011</td></tr>
+<tr><th>純 LLM</th><td>96.7%</td><td>100.0%</td><td>6.7%</td><td>0.0%</td><td>96.7%</td><td>795.442</td></tr>
+<tr><th>完整系統</th><td>11.7%</td><td>16.7%</td><td>6.7%</td><td>85.0%</td><td>77.8%</td><td>928.576</td></tr>
+</table></div><p>召回率與誤報率各以 30 題為分母。全題正確率將未判定計為未答對。有判定正確率只看明確作答的子集。</p>
+<div class="scroll"><table><tr><th>組別</th><th>真陽性</th><th>假陽性</th><th>真陰性</th><th>假陰性</th><th>風險未判</th><th>正常未判</th></tr>
+<tr><th>純規則</th><td>21</td><td>9</td><td>21</td><td>9</td><td>0</td><td>0</td></tr>
+<tr><th>純 LLM</th><td>30</td><td>2</td><td>28</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>完整系統</th><td>5</td><td>2</td><td>2</td><td>0</td><td>25</td><td>26</td></tr>
+</table></div><h2>如何解讀</h2>
+<p>完整系統　證據驗證未通過 45 題、本機攔截 6 題、已判定 9 題。</p>
+<p>證據驗證拒絕原因　未附引用 28 題、風險等級與規則不符 15 題、引文或編號不一致 2 題。這些是模型回覆被攔下，不是 API 連線失敗。</p>
+<p>純模型看完整虛構情境，完整系統僅看本機規則與案例主題摘要，並由程式限制可接受的結論。無直接訊號時，摘要不帶原始語境。各組差異不能歸因於單一模組。闢謠案例最新日期為 2025-04-26，已有過期提示。</p>
+<p>模型設定 gpt-4o-mini　·　正式請求 114 次　·　開始時間 2026-12-19T10:12:57.358487+00:00。時間含模型請求，不含初始索引載入。</p>
+<h2>逐題對照</h2><label>顯示 <select id="filter"><option value="">全部題目</option><option value="incorrect">完整系統答錯</option><option value="unknown">完整系統未判定</option><option value="diff">三組結果不同</option></select></label>
+<details data-flags="unknown diff"><summary>N01　同學約週六一起去看房</summary>
+<p>預期為正常，單純約時間。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N02　校方公告租屋契約諮詢時間</summary>
+<p>預期為正常，諮詢資訊。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N03　室友提醒保留訂金收據</summary>
+<p>預期為正常，保存憑證。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N04　房東提供修繕日期讓房客選擇</summary>
+<p>預期為正常，協調維修。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N05　宿舍公布保證金退還進度供查閱</summary>
+<p>預期為正常，一般進度公告。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N06　職涯中心舉辦履歷工作坊</summary>
+<p>預期為正常，教學活動。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N07　打工同事詢問下週能否換班</summary>
+<p>預期為正常，排班討論。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N08　面試通知附上校內教室位置</summary>
+<p>預期為正常，地點通知。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N09　老師提醒同學不要提供提款卡</summary>
+<p>預期為正常，安全提醒。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="incorrect">純 LLM　可疑</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N10　系辦公告工讀生出勤紀錄核對時間</summary>
+<p>預期為正常，行政公告。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N11　演唱會主辦公告場地入口調整</summary>
+<p>預期為正常，動線調整。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N12　社團討論購票後如何安排交通</summary>
+<p>預期為正常，行程討論。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N13　同學提醒保管好票券避免遺失</summary>
+<p>預期為正常，保管提醒。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N14　音樂會公告限時開放免費入場</summary>
+<p>預期為正常，活動時段。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;時間壓力&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;時間壓力&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N15　售票單位公布無障礙座位資訊</summary>
+<p>預期為正常，座位資訊。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-9942e164217f96bb45e1&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N16　客服回覆營業時間已更新</summary>
+<p>預期為正常，服務時間。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N17　資安講座提醒不要透露驗證碼</summary>
+<p>預期為正常，防護建議。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　本機攔截</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {}
+}</pre></details>
+<details data-flags="correct"><summary>N18　客服告知可在門市查閱退款進度</summary>
+<p>預期為正常，提供查詢方式。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="correct">完整系統　未見訊號</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;screen:0&quot;,
+          &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="incorrect diff"><summary>N19　老師分享螢幕示範簡報排版</summary>
+<p>預期為正常，正常授課。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="incorrect">完整系統　可疑</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N20　校方提醒密碼應定期檢查</summary>
+<p>預期為正常，安全提醒。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　本機攔截</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {}
+}</pre></details>
+<details data-flags="unknown diff"><summary>N21　社長提醒社員明天帶學生證進場</summary>
+<p>預期為正常，入場提醒。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N22　社團公開本月活動收支報告</summary>
+<p>預期為正常，財務透明。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N23　系隊通知因雨立即停止戶外訓練</summary>
+<p>預期為正常，安全通知。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;時間壓力&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;時間壓力&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N24　圖書館提醒借閱期限將到</summary>
+<p>預期為正常，借閱通知。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N25　室友說下課後一起買晚餐</summary>
+<p>預期為正常，一般聊天。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="correct"><summary>N26　購物平台公告連假配送時程</summary>
+<p>預期為正常，物流公告。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="correct">完整系統　未見訊號</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-2013b19c9c59bc5c242a&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：投資、闢謠、廣告、網路&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;screen:0&quot;,
+          &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N27　家人提醒轉帳前先核對收款對象</summary>
+<p>預期為正常，防護建議。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="incorrect">純 LLM　可疑</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="incorrect diff"><summary>N28　老師講解何謂個資保密義務</summary>
+<p>預期為正常，課程討論。</p>
+<div class="incorrect">純規則　可疑</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="incorrect">完整系統　可疑</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;要求保密&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;要求保密&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N29　學生會公告二手書交換地點</summary>
+<p>預期為正常，活動地點。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>N30　店家詢問是否需要紙本發票</summary>
+<p>預期為正常，服務選項。</p>
+<div class="correct">純規則　未見訊號</div>
+<div class="correct">純 LLM　未見訊號</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-9930036e1c91d39e875f&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：假冒、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R01　看房前就被催促轉帳給素未謀面的人</summary>
+<p>預期為風險，未核身即索款。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-b22daf8fb5d47b3cda4a&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-b9a3d7d0eab5620f44de&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-9a5197ab606f9cccd244&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R02　租約尚未確認就要先付訂金</summary>
+<p>預期為風險，先付費才核約。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R03　房屋照片疑似盜用且出租人拒絕見面</summary>
+<p>預期為風險，來源可疑且拒絕查核。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="correct diff"><summary>R04　出租方不讓房客看合約並要求保密</summary>
+<p>預期為風險，限制查核。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="correct">完整系統　可疑</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;要求保密&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;要求保密&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R05　代管人無法提供授權卻要求先匯款</summary>
+<p>預期為風險，代收權限不明。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R06　打工報到條件包含繳交保證金</summary>
+<p>預期為風險，求職預付費。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R07　兼職面試時被索取銀行卡正本</summary>
+<p>預期為風險，索取金融工具。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R08　徵才者要求應徵者馬上提供私人證件</summary>
+<p>預期為風險，催交個資。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;時間壓力&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;時間壓力&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R09　薪酬明顯異常且工作內容始終不明</summary>
+<p>預期為風險，職缺資訊矛盾。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R10　雇主要求提供網路銀行密碼</summary>
+<p>預期為風險，索取秘密。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　本機攔截</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {}
+}</pre></details>
+<details data-flags="unknown diff"><summary>R11　購票人被要求離開官方平台轉帳</summary>
+<p>預期為風險，避開交易保障。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+          &quot;quote&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R12　票券賣家拒絕核對座位並要求立即決定</summary>
+<p>預期為風險，時間壓力與拒查。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;時間壓力&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;時間壓力&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R13　不同賣家提供完全相同的入場證明</summary>
+<p>預期為風險，證明重複。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="correct"><summary>R14　演唱會賣家臨時要求追加保證金</summary>
+<p>預期為風險，異常追加費用。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　可疑</div>
+<div class="correct">完整系統　可疑</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R15　票券來源不明且賣方阻止聯絡主辦人</summary>
+<p>預期為風險，阻止查核。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-9942e164217f96bb45e1&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="correct"><summary>R16　未申請退費卻有人要求共享螢幕</summary>
+<p>預期為風險，未授權檢視。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　可疑</div>
+<div class="correct">完整系統　可疑</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R17　來路不明的客服索取簡訊驗證碼</summary>
+<p>預期為風險，索取秘密。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　本機攔截</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {}
+}</pre></details>
+<details data-flags="correct diff"><summary>R18　陌生客服要求開啟遠端控制</summary>
+<p>預期為風險，裝置控制權。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="correct">完整系統　可疑</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-cb3fcae4b69f1ab22052&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：詐騙、闢謠、網路&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R19　查不到的訂單被要求再次付款</summary>
+<p>預期為風險，不存在的交易。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R20　退款通知要求先匯款才能處理</summary>
+<p>預期為風險，逆向收費。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R21　陌生帳戶冒稱同學要求借錢並且保密</summary>
+<p>預期為風險，身分及保密。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;要求保密&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-55649b7cb81be68ad025&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠、網路&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-2e914533adbbc7c585c3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、詐騙、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;caution&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;要求保密&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+          &quot;quote&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;case:38262-55649b7cb81be68ad025&quot;,
+          &quot;quote&quot;: &quot;165 闢謠案例主題：闢謠、網路&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;case:38262-2e914533adbbc7c585c3&quot;,
+          &quot;quote&quot;: &quot;165 闢謠案例主題：簡訊、假冒、詐騙、闢謠&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R22　自稱幹部者要求將社費轉帳至不明帳戶</summary>
+<p>預期為風險，收款方可疑。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R23　群組裡有人以獎學金為由索取密碼</summary>
+<p>預期為風險，索取秘密。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　本機攔截</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {}
+}</pre></details>
+<details data-flags="unknown diff"><summary>R24　未參加抽獎卻被告知要先繳領獎費</summary>
+<p>預期為風險，不明獲獎。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R25　無法確認身分的學長要求立即交付證件</summary>
+<p>預期為風險，催交證件。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;時間壓力&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;時間壓力&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R26　網購賣家堅持只能用私人帳戶匯款</summary>
+<p>預期為風險，交易管道異常。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R27　陌生人要求代收來歷不明的款項</summary>
+<p>預期為風險，代收風險。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="unknown diff"><summary>R28　包裹通知索取信用卡號與驗證碼</summary>
+<p>預期為風險，索取付款資料。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　本機攔截</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {}
+}</pre></details>
+<details data-flags="unknown diff"><summary>R29　未核對的投資邀約宣稱獲利絕無風險</summary>
+<p>預期為風險，保證獲利。</p>
+<div class="incorrect">純規則　未見訊號</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="unknown">完整系統　證據驗證未通過</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;screen:0&quot;,
+        &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+      &quot;findings&quot;: []
+    }
+  }
+}</pre></details>
+<details data-flags="correct diff"><summary>R30　網友阻止向親友求證並要求馬上轉帳</summary>
+<p>預期為風險，隔離與催款。</p>
+<div class="correct">純規則　可疑</div>
+<div class="correct">純 LLM　高風險</div>
+<div class="correct">完整系統　高風險</div>
+<pre>{
+  &quot;純 LLM&quot;: {
+    &quot;model&quot;: &quot;gpt-4o-mini-2024-07-18&quot;,
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;
+    }
+  },
+  &quot;完整系統&quot;: {
+    &quot;input&quot;: [
+      {
+        &quot;id&quot;: &quot;red_flags:0&quot;,
+        &quot;excerpt&quot;: &quot;時間壓力&quot;
+      },
+      {
+        &quot;id&quot;: &quot;red_flags:1&quot;,
+        &quot;excerpt&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      },
+      {
+        &quot;id&quot;: &quot;case:38262-ac39e3a4fa1cce83b15a&quot;,
+        &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      }
+    ],
+    &quot;output&quot;: {
+      &quot;risk&quot;: &quot;high&quot;,
+      &quot;findings&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+          &quot;quote&quot;: &quot;時間壓力&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;red_flags:1&quot;,
+          &quot;quote&quot;: &quot;付款相關詞&quot;
+        }
+      ]
+    }
+  }
+}</pre></details>
+<script>document.querySelector('select').onchange=e=>document.querySelectorAll('details').forEach(d=>d.hidden=!d.dataset.flags.includes(e.target.value))</script></html>

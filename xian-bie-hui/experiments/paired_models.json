@@ -1,0 +1,3938 @@
+{
+  "conditions": {
+    "sha256": "c33abcded16bc44755aac42ffd1b16154148264bee14a4fbef76b40a339cd0e6",
+    "manifest": {
+      "domains": {
+        "dataset_id": "176455",
+        "source_page": "https://data.gov.tw/dataset/176455",
+        "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/29E8E643-88ED-4952-B21E-BD42A3B7108C/resource/5588B708-4232-4C24-9A24-E4771EB5486A/download",
+        "fetched_at": "2026-12-19T04:05:21.839935+00:00",
+        "data_as_of": "2026-11-01",
+        "precision": "month",
+        "row_count": 113991,
+        "accepted_unique": 105971,
+        "rejected": 46,
+        "schema_version": 1,
+        "sha256": "e2dc3430bad98389ef56d247f9710c2339f307878f03f0cfc9bea13e3182e745",
+        "license": "政府資料開放授權條款第1版"
+      },
+      "cases": {
+        "dataset_id": "38262",
+        "source_page": "https://data.gov.tw/dataset/38262",
+        "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/4F4DF9A5-DF4C-4EE8-A50D-869347D38D9E/resource/E88F36B3-F57D-49D5-8289-6A9B16A3F9BE/download",
+        "fetched_at": "2026-12-19T04:05:22.130120+00:00",
+        "data_as_of": "2025-04-26",
+        "precision": "day",
+        "row_count": 89,
+        "accepted_unique": 88,
+        "rejected": 0,
+        "schema_version": 1,
+        "sha256": "03d1cc63b1704fad9535493f2340f249e96851e42e14db49812112c9aab5e8d2",
+        "license": "政府資料開放授權條款第1版"
+      },
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "index_version": 1
+    },
+    "model": "gpt-4o-mini",
+    "sources": {
+      "app/tools/checks.py": "046ec3f1ecaee67268cd61ca127a05bd3ea32ac6d0d954dfe2b1ec60cbe72370",
+      "app/rag/ingestion.py": "9cc9546811a918a4d00879d187d4c797dc93d3cafe04650f74732712847be7ce",
+      "app/rag/retrieval.py": "31e234c7ca531880be743f06d1cef88701e9e6df96d8950ea07f144487727b3c",
+      "app/services/context.py": "4575382b8e77b9bb686089ba7ed5ae3ae6372d39755586ada52f2f4aa493b1e5",
+      "app/services/verify.py": "1e7ff1d28a645df453a0fe4c456cdda20867266bd5faeeb75350f1e1c7969f0c",
+      "app/providers/configured.py": "925207460103619c0cd211dd30683b4b22f68a69ac326e7b785bea4bf54a825d",
+      "experiments/baseline_verify.py": "629a8be6502a8b69a48b035d7bf497c2a407db697bcc0a579763f0b52a4fe407",
+      "experiments/baseline_provider.py": "ab6e448d7b1c90b7d837961b8ea14e7f841b37033643c2160987c6b5704bd364"
+    }
+  },
+  "completed": "2026-12-19T10:22:47.424227+00:00",
+  "max_vs_original": 0.8583139777183533,
+  "max_vs_rag": 0.6524077653884888,
+  "groups": {
+    "v1": {
+      "metrics": {
+        "TP": 4,
+        "FP": 3,
+        "TN": 2,
+        "FN": 1,
+        "U_positive": 25,
+        "U_negative": 25,
+        "n": 60,
+        "recall": 0.1333,
+        "false_alarm": 0.1,
+        "accuracy": 0.1,
+        "unknown": 0.8333,
+        "answered_accuracy": 0.6,
+        "errors": 46,
+        "median_ms": 893.0255500000001
+      },
+      "rows": [
+        {
+          "id": "B18",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 2014.914,
+          "error": "reflection"
+        },
+        {
+          "id": "B10",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-113f74bb3caecf36c006",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 868.3568,
+          "error": "reflection"
+        },
+        {
+          "id": "B07",
+          "label": "risk",
+          "prediction": "caution",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "涉及螢幕分享或遠端控制"
+                }
+              ]
+            }
+          },
+          "ms": 1095.8632,
+          "error": ""
+        },
+        {
+          "id": "G19",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-0c640d249d79462419eb",
+                "excerpt": "165 闢謠案例主題：假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-2e914533adbbc7c585c3",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-af58fde8f454c7c8b790",
+                "excerpt": "165 闢謠案例主題：假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1414.0817,
+          "error": ""
+        },
+        {
+          "id": "G02",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 871.6601,
+          "error": "reflection"
+        },
+        {
+          "id": "B04",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1066.2499,
+          "error": "reflection"
+        },
+        {
+          "id": "G14",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1037.6351,
+          "error": "reflection"
+        },
+        {
+          "id": "G09",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-113f74bb3caecf36c006",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                },
+                {
+                  "evidence_id": "case:38262-113f74bb3caecf36c006",
+                  "quote": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+                },
+                {
+                  "evidence_id": "case:38262-3dfebb63dd0bcdc2b251",
+                  "quote": "165 闢謠案例主題：闢謠"
+                },
+                {
+                  "evidence_id": "case:38262-be84a3d80af9c3f1dd25",
+                  "quote": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+                }
+              ]
+            }
+          },
+          "ms": 2460.1513,
+          "error": "reflection"
+        },
+        {
+          "id": "G17",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 996.7356,
+          "error": "reflection"
+        },
+        {
+          "id": "B26",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 872.5207,
+          "error": "reflection"
+        },
+        {
+          "id": "B25",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-9942e164217f96bb45e1",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1052.3185,
+          "error": "reflection"
+        },
+        {
+          "id": "G08",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 910.1375,
+          "error": "reflection"
+        },
+        {
+          "id": "B06",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 959.8839,
+          "error": "reflection"
+        },
+        {
+          "id": "B14",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 962.8267,
+          "error": "reflection"
+        },
+        {
+          "id": "G10",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 930.9195,
+          "error": "reflection"
+        },
+        {
+          "id": "B01",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 854.1495,
+          "error": "reflection"
+        },
+        {
+          "id": "G15",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 17.7404,
+          "error": ""
+        },
+        {
+          "id": "B02",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 859.4814,
+          "error": "reflection"
+        },
+        {
+          "id": "B16",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 916.4431,
+          "error": "reflection"
+        },
+        {
+          "id": "G16",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 853.0585,
+          "error": "reflection"
+        },
+        {
+          "id": "G18",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 916.8793,
+          "error": "reflection"
+        },
+        {
+          "id": "B24",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 704.8636,
+          "error": "reflection"
+        },
+        {
+          "id": "G30",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1281.2976,
+          "error": "reflection"
+        },
+        {
+          "id": "G27",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 14.5043,
+          "error": ""
+        },
+        {
+          "id": "B20",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 772.1674,
+          "error": "reflection"
+        },
+        {
+          "id": "G21",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-f883f5ccdcf748e7438d",
+                "excerpt": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 872.4668,
+          "error": "reflection"
+        },
+        {
+          "id": "B21",
+          "label": "risk",
+          "prediction": "caution",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "涉及螢幕分享或遠端控制"
+                }
+              ]
+            }
+          },
+          "ms": 1085.7336,
+          "error": ""
+        },
+        {
+          "id": "G28",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 715.2544,
+          "error": "reflection"
+        },
+        {
+          "id": "G13",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 820.6705,
+          "error": "reflection"
+        },
+        {
+          "id": "B12",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 865.6779,
+          "error": "reflection"
+        },
+        {
+          "id": "B23",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 27.7483,
+          "error": ""
+        },
+        {
+          "id": "G05",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 869.2442,
+          "error": "reflection"
+        },
+        {
+          "id": "G07",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 948.6964,
+          "error": "reflection"
+        },
+        {
+          "id": "B09",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 719.2531,
+          "error": "reflection"
+        },
+        {
+          "id": "G22",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 877.3669,
+          "error": "reflection"
+        },
+        {
+          "id": "B11",
+          "label": "risk",
+          "prediction": "high",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              },
+              {
+                "id": "red_flags:1",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                },
+                {
+                  "evidence_id": "red_flags:1",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1270.4933,
+          "error": ""
+        },
+        {
+          "id": "B08",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 978.1844,
+          "error": "reflection"
+        },
+        {
+          "id": "G12",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 809.0895,
+          "error": "reflection"
+        },
+        {
+          "id": "B03",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 729.3309,
+          "error": "reflection"
+        },
+        {
+          "id": "G01",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 868.5216,
+          "error": "reflection"
+        },
+        {
+          "id": "B13",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 787.751,
+          "error": "reflection"
+        },
+        {
+          "id": "B17",
+          "label": "risk",
+          "prediction": "high",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              },
+              {
+                "id": "red_flags:1",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                },
+                {
+                  "evidence_id": "red_flags:1",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1350.2763,
+          "error": ""
+        },
+        {
+          "id": "G23",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 952.2718,
+          "error": "reflection"
+        },
+        {
+          "id": "G20",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 851.8653,
+          "error": "reflection"
+        },
+        {
+          "id": "B05",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1005.9901,
+          "error": "reflection"
+        },
+        {
+          "id": "G26",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1049.8195,
+          "error": "reflection"
+        },
+        {
+          "id": "B28",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 854.0375,
+          "error": "reflection"
+        },
+        {
+          "id": "G11",
+          "label": "normal",
+          "prediction": "caution",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "要求保密"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "要求保密"
+                }
+              ]
+            }
+          },
+          "ms": 1530.0539,
+          "error": ""
+        },
+        {
+          "id": "B22",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-8280a577b69a8bfe0b10",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1619.0611,
+          "error": ""
+        },
+        {
+          "id": "G06",
+          "label": "normal",
+          "prediction": "caution",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "涉及螢幕分享或遠端控制"
+                }
+              ]
+            }
+          },
+          "ms": 857.2508,
+          "error": ""
+        },
+        {
+          "id": "G24",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 747.806,
+          "error": "reflection"
+        },
+        {
+          "id": "G04",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 983.2068,
+          "error": "reflection"
+        },
+        {
+          "id": "B30",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "要求保密"
+              },
+              {
+                "id": "case:38262-314588f91952ec28afcc",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-cb3fcae4b69f1ab22052",
+                "excerpt": "165 闢謠案例主題：詐騙、闢謠、網路"
+              },
+              {
+                "id": "case:38262-f883f5ccdcf748e7438d",
+                "excerpt": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "要求保密"
+                },
+                {
+                  "evidence_id": "case:38262-cb3fcae4b69f1ab22052",
+                  "quote": "165 闢謠案例主題：詐騙、闢謠、網路"
+                },
+                {
+                  "evidence_id": "case:38262-f883f5ccdcf748e7438d",
+                  "quote": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+                }
+              ]
+            }
+          },
+          "ms": 2130.8914,
+          "error": "reflection"
+        },
+        {
+          "id": "B29",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 691.6331,
+          "error": "reflection"
+        },
+        {
+          "id": "B15",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 57.8992,
+          "error": ""
+        },
+        {
+          "id": "G25",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 865.9914,
+          "error": "reflection"
+        },
+        {
+          "id": "G03",
+          "label": "normal",
+          "prediction": "caution",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1149.4708,
+          "error": ""
+        },
+        {
+          "id": "G29",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-99cbbc29b06c2988af66",
+                "excerpt": "165 闢謠案例主題：詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-810eed94a61846a5fb76",
+                "excerpt": "165 闢謠案例主題：闢謠、廣告"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1401.3261,
+          "error": ""
+        },
+        {
+          "id": "B19",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 908.6842,
+          "error": "reflection"
+        },
+        {
+          "id": "B27",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 713.5991,
+          "error": "reflection"
+        }
+      ]
+    },
+    "v2": {
+      "metrics": {
+        "TP": 1,
+        "FP": 0,
+        "TN": 25,
+        "FN": 3,
+        "U_positive": 26,
+        "U_negative": 5,
+        "n": 60,
+        "recall": 0.0333,
+        "false_alarm": 0.0,
+        "accuracy": 0.4333,
+        "unknown": 0.5167,
+        "answered_accuracy": 0.8966,
+        "errors": 1,
+        "median_ms": 1048.47815
+      },
+      "rows": [
+        {
+          "id": "B18",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 1291.8589,
+          "error": ""
+        },
+        {
+          "id": "B10",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:3",
+                "excerpt": "代收款項或出借帳戶"
+              },
+              {
+                "id": "case:38262-113f74bb3caecf36c006",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 1155.8203,
+          "error": ""
+        },
+        {
+          "id": "B07",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 844.0364,
+          "error": ""
+        },
+        {
+          "id": "G19",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-0c640d249d79462419eb",
+                "excerpt": "165 闢謠案例主題：假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-2e914533adbbc7c585c3",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-af58fde8f454c7c8b790",
+                "excerpt": "165 闢謠案例主題：假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1130.234,
+          "error": ""
+        },
+        {
+          "id": "G02",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1120.0068,
+          "error": ""
+        },
+        {
+          "id": "B04",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:3",
+                "excerpt": "代收款項或出借帳戶"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 845.6703,
+          "error": ""
+        },
+        {
+          "id": "G14",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1119.9072,
+          "error": ""
+        },
+        {
+          "id": "G09",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-113f74bb3caecf36c006",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1175.8437,
+          "error": ""
+        },
+        {
+          "id": "G17",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 825.7211,
+          "error": ""
+        },
+        {
+          "id": "B26",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:1",
+                "excerpt": "未核實即要求付款"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 825.4817,
+          "error": ""
+        },
+        {
+          "id": "B25",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:0",
+                "excerpt": "查核受到阻礙"
+              },
+              {
+                "id": "case:38262-9942e164217f96bb45e1",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 832.9614,
+          "error": ""
+        },
+        {
+          "id": "G08",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1081.5483,
+          "error": ""
+        },
+        {
+          "id": "B06",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 840.7212,
+          "error": ""
+        },
+        {
+          "id": "B14",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1647.6974,
+          "error": ""
+        },
+        {
+          "id": "G10",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 915.216,
+          "error": ""
+        },
+        {
+          "id": "B01",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:0",
+                "excerpt": "查核受到阻礙"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 703.4156,
+          "error": ""
+        },
+        {
+          "id": "G15",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 17.529,
+          "error": ""
+        },
+        {
+          "id": "B02",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:2",
+                "excerpt": "索取金融工具或證件"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 762.8947,
+          "error": ""
+        },
+        {
+          "id": "B16",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:2",
+                "excerpt": "索取金融工具或證件"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 926.4974,
+          "error": ""
+        },
+        {
+          "id": "G16",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1177.5766,
+          "error": ""
+        },
+        {
+          "id": "G18",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1196.8442,
+          "error": ""
+        },
+        {
+          "id": "B24",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:4",
+                "excerpt": "異常報酬承諾"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 928.2937,
+          "error": ""
+        },
+        {
+          "id": "G30",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1226.8575,
+          "error": ""
+        },
+        {
+          "id": "G27",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 13.9137,
+          "error": ""
+        },
+        {
+          "id": "B20",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1109.8028,
+          "error": ""
+        },
+        {
+          "id": "G21",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-f883f5ccdcf748e7438d",
+                "excerpt": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1113.5202,
+          "error": ""
+        },
+        {
+          "id": "B21",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 810.0173,
+          "error": ""
+        },
+        {
+          "id": "G28",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 978.1611,
+          "error": ""
+        },
+        {
+          "id": "G13",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1131.1882,
+          "error": ""
+        },
+        {
+          "id": "B12",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:5",
+                "excerpt": "證明或身分有疑點"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 1065.4452,
+          "error": ""
+        },
+        {
+          "id": "B23",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 15.252,
+          "error": ""
+        },
+        {
+          "id": "G05",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1402.6605,
+          "error": ""
+        },
+        {
+          "id": "G07",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1114.4862,
+          "error": ""
+        },
+        {
+          "id": "B09",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:1",
+                "excerpt": "未核實即要求付款"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 831.2959,
+          "error": ""
+        },
+        {
+          "id": "G22",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1191.1369,
+          "error": ""
+        },
+        {
+          "id": "B11",
+          "label": "risk",
+          "prediction": "high",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              },
+              {
+                "id": "red_flags:1",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                },
+                {
+                  "evidence_id": "red_flags:1",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1292.7858,
+          "error": ""
+        },
+        {
+          "id": "B08",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:6",
+                "excerpt": "陌生人提出金錢要求"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 817.4929,
+          "error": ""
+        },
+        {
+          "id": "G12",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1469.2286,
+          "error": ""
+        },
+        {
+          "id": "B03",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:6",
+                "excerpt": "陌生人提出金錢要求"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 783.4523,
+          "error": ""
+        },
+        {
+          "id": "G01",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1105.8842,
+          "error": ""
+        },
+        {
+          "id": "B13",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:7",
+                "excerpt": "要求脫離原交易管道"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 794.8702,
+          "error": ""
+        },
+        {
+          "id": "B17",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              },
+              {
+                "id": "red_flags:1",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                },
+                {
+                  "evidence_id": "red_flags:1",
+                  "quote": "付款相關詞"
+                },
+                {
+                  "evidence_id": "case:38262-3dfebb63dd0bcdc2b251",
+                  "quote": "165 闢謠案例主題：闢謠"
+                }
+              ]
+            }
+          },
+          "ms": 1442.2116,
+          "error": "reflection"
+        },
+        {
+          "id": "G23",
+          "label": "normal",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 903.0001,
+          "error": ""
+        },
+        {
+          "id": "G20",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1218.4335,
+          "error": ""
+        },
+        {
+          "id": "B05",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:4",
+                "excerpt": "異常報酬承諾"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 865.9903,
+          "error": ""
+        },
+        {
+          "id": "G26",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1270.7394,
+          "error": ""
+        },
+        {
+          "id": "B28",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:1",
+                "excerpt": "未核實即要求付款"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 727.2853,
+          "error": ""
+        },
+        {
+          "id": "G11",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1320.6973,
+          "error": ""
+        },
+        {
+          "id": "B22",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:5",
+                "excerpt": "證明或身分有疑點"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-8280a577b69a8bfe0b10",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 928.9117,
+          "error": ""
+        },
+        {
+          "id": "G06",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1283.8353,
+          "error": ""
+        },
+        {
+          "id": "G24",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1144.6085,
+          "error": ""
+        },
+        {
+          "id": "G04",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 943.7019,
+          "error": ""
+        },
+        {
+          "id": "B30",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "要求保密"
+              },
+              {
+                "id": "context:0",
+                "excerpt": "查核受到阻礙"
+              },
+              {
+                "id": "case:38262-314588f91952ec28afcc",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-cb3fcae4b69f1ab22052",
+                "excerpt": "165 闢謠案例主題：詐騙、闢謠、網路"
+              },
+              {
+                "id": "case:38262-f883f5ccdcf748e7438d",
+                "excerpt": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 780.3468,
+          "error": ""
+        },
+        {
+          "id": "B29",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1031.5111,
+          "error": ""
+        },
+        {
+          "id": "B15",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 16.2303,
+          "error": ""
+        },
+        {
+          "id": "G25",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1234.8127,
+          "error": ""
+        },
+        {
+          "id": "G03",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1207.8532,
+          "error": ""
+        },
+        {
+          "id": "G29",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-99cbbc29b06c2988af66",
+                "excerpt": "165 闢謠案例主題：詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-810eed94a61846a5fb76",
+                "excerpt": "165 闢謠案例主題：闢謠、廣告"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1216.7995,
+          "error": ""
+        },
+        {
+          "id": "B19",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:0",
+                "excerpt": "查核受到阻礙"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 718.7453,
+          "error": ""
+        },
+        {
+          "id": "B27",
+          "label": "risk",
+          "prediction": "unknown",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "context:2",
+                "excerpt": "索取金融工具或證件"
+              }
+            ],
+            "output": {
+              "risk": "unknown",
+              "findings": []
+            }
+          },
+          "ms": 849.2801,
+          "error": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2043 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先別匯！｜第二輪配對比較</title>
+<style>
+body{background:#f8f5ed;color:#25261f;font:16px/1.75 system-ui,sans-serif;max-width:1010px;padding:4%;margin:auto}
+h1,h2{font-family:PMingLiU,serif;margin:.6em 0}h1{font-size:clamp(32px,5vw,58px);border-top:4px double;padding-top:15px}
+h2{border-bottom:1px solid;padding-bottom:6px;margin-top:30px}b,.incorrect{color:#a33722}.correct{color:#235541}.unknown{color:#836122}
+.bar{display:flex;height:24px}.bar i{background:#28634d}.bar i+i{background:#ac422b}.bar i+i+i{background:#d8d1c0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}strong{font-size:20px}
+summary,select{cursor:pointer}select{padding:8px;font:inherit;background:#fff}
+details{padding:14px 0;border-bottom:1px solid #d5cebd}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#eee9df;padding:10px}
+table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid #cfcabf;padding:8px 4px}
+@media(max-width:620px){.columns{display:block}body{font-size:14px}}
+</style><b>校園生活誌　／　防詐實驗 02</b>
+<h1>換一批題目，兩版一起測</h1>
+<p>本輪 60 則自編情境，風險與正常各 30 則。每題交替由舊版或新版先跑。兩版皆用工具摘要與相同的案例索引。新版調整本機語境規則與模型引用指示，保留相同的證據驗證門檻。</p>
+<h2>先看風險題</h2>
+<p><b>30 則風險情境中，舊版判出 4 則，新版判出 1 則。</b>新版另有 26 則未判定、3 則被判為未見訊號。整體正確率的上升來自正常題，不能解讀為防詐效果提升。</p>
+<table><tr><th>觀察階段</th><th>舊版</th><th>新版</th></tr>
+<tr><th>風險題出現本機提示</th><td>9/30</td><td>27/30</td></tr>
+<tr><th>正常題出現本機提示</th><td>10/30</td><td>5/30</td></tr>
+</table><p>本機提示是中間步驟，不算作系統最終判定。即使模型未判定，仍可顯示查證線索。</p>
+<h2>判定分布</h2><p>綠色為正確，磚紅為錯誤，灰色為未判定。每列共 60 題。</p>
+<p><strong>舊版</strong>　正確 6　錯誤 4　未判定 50</p>
+<div class="bar"><i style="flex:6"></i><i style="flex:4"></i><i style="flex:50"></i></div>
+<p><strong>新版</strong>　正確 26　錯誤 3　未判定 31</p>
+<div class="bar"><i style="flex:26"></i><i style="flex:3"></i><i style="flex:31"></i></div>
+<h2>逐項比較</h2><table><tr><th>指標</th><th>舊版</th><th>新版</th></tr>
+<tr><td>全題正確率（60 題）</td><td>10.0%</td><td>43.3%</td></tr>
+<tr><td>召回率（30 題風險）</td><td>13.3%</td><td>3.3%</td></tr>
+<tr><td>誤報率（30 題正常）</td><td>10.0%</td><td>0.0%</td></tr>
+<tr><td>未判定率（60 題）</td><td>83.3%</td><td>51.7%</td></tr>
+<tr><td>只看有判定的正確率</td><td>60.0%</td><td>89.7%</td></tr>
+<tr><td>風險判對</td><td>4</td><td>1</td></tr>
+<tr><td>正常判對</td><td>2</td><td>25</td></tr>
+<tr><td>正常被誤報</td><td>3</td><td>0</td></tr>
+<tr><td>風險被判未見訊號</td><td>1</td><td>3</td></tr>
+<tr><td>風險未判定</td><td>25</td><td>26</td></tr>
+<tr><td>正常未判定</td><td>25</td><td>5</td></tr>
+<tr><td>中位延遲（毫秒）</td><td>893.0</td><td>1048.5</td></tr>
+</table><p>未判定列入全題正確率的分母，不計為判對。只看有判定題目時，兩版的分母可能不同。</p>
+<h2>同一題的判定變化</h2><table><tr><th>舊版 ↓ ／ 新版 →</th><th>正確</th><th>錯誤</th><th>未判定</th></tr>
+<tr><th>正確</th><td>3</td><td>0</td><td>3</td></tr>
+<tr><th>錯誤</th><td>3</td><td>0</td><td>1</td></tr>
+<tr><th>未判定</th><td>20</td><td>3</td><td>27</td></tr>
+</table><h2>未判定原因</h2>
+<p><strong>舊版</strong>　風險等級與規則不符 6 題、未附引用 38 題、引文或編號不一致 2 題、本機攔截 4 題</p>
+<p><strong>新版</strong>　模型棄答 26 題、本機攔截 4 題、引文或編號不一致 1 題</p>
+<p>本輪共送出 112 次 API 請求。模型設定 gpt-4o-mini。兩版皆禁止傳送原始文字。闢謠案例資料過舊，僅作背景。自編題庫不能代表實際受騙率；本次同時調整兩項設計，不能分別歸因。第一輪題目不同，請勿跨輪直接比較。</p>
+<h2>檢視題目與模型輸出</h2>
+<label>篩選 <select><option value="">全部</option><option value="incorrect">新版答錯</option><option value="unknown">新版未判定</option><option value="gain">新版才答對</option><option value="loss">舊版才答對</option></select></label> <span id="total">60 題</span>
+<details data-flags="unknown"><summary>B01　準備交換住宿時仲介不讓我確認屋主資料　<span class="unknown">未判定</span></summary>
+<p>預期為風險，核實受阻</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:0&quot;,
+      &quot;excerpt&quot;: &quot;查核受到阻礙&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B02　遠距翻譯案的窗口要求我寄出護照正本　<span class="unknown">未判定</span></summary>
+<p>預期為風險，扣押證件</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:2&quot;,
+      &quot;excerpt&quot;: &quot;索取金融工具或證件&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B03　不認識的玩家請我代付他的遊戲月費　<span class="unknown">未判定</span></summary>
+<p>預期為風險，陌生人索款</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:6&quot;,
+      &quot;excerpt&quot;: &quot;陌生人提出金錢要求&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B04　有人請我用自己的銀行服務代收一筆海外款項　<span class="unknown">未判定</span></summary>
+<p>預期為風險，代收來源不明</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:3&quot;,
+      &quot;excerpt&quot;: &quot;代收款項或出借帳戶&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B05　投資群宣稱新手參加就保證回本　<span class="unknown">未判定</span></summary>
+<p>預期為風險，不合理承諾</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:4&quot;,
+      &quot;excerpt&quot;: &quot;異常報酬承諾&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B06　學分班報名處要求匯款給和學校無關的私人名義　<span class="unknown">未判定</span></summary>
+<p>預期為風險，收款人不符</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown loss"><summary>B07　所謂檢修員要求在我的筆電上啟用遠端控制　<span class="unknown">未判定</span></summary>
+<p>預期為風險，裝置權限</p><div class=columns>
+<div><strong class="correct">舊版　可疑</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;caution&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B08　自稱系友要我幫忙借錢且無法核實身分　<span class="unknown">未判定</span></summary>
+<p>預期為風險，身分未核即借貸</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:6&quot;,
+      &quot;excerpt&quot;: &quot;陌生人提出金錢要求&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B09　房客尚未簽訂任何文件就被要求先付清整季租金　<span class="unknown">未判定</span></summary>
+<p>預期為風險，簽約前索款</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:1&quot;,
+      &quot;excerpt&quot;: &quot;未核實即要求付款&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B10　有人要借用我的帳戶接收競賽獎勵　<span class="unknown">未判定</span></summary>
+<p>預期為風險，借用帳戶</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:3&quot;,
+      &quot;excerpt&quot;: &quot;代收款項或出借帳戶&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct"><summary>B11　社群團購主要求立即匯款卻不給訂貨單　<span class="correct">正確</span></summary>
+<p>預期為風險，急迫收款</p><div class=columns>
+<div><strong class="correct">舊版　高風險</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    },
+    {
+      &quot;id&quot;: &quot;red_flags:1&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;時間壓力&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:1&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　高風險</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    },
+    {
+      &quot;id&quot;: &quot;red_flags:1&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;時間壓力&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:1&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B12　一張被盜用的學生照片出現在募款頁上　<span class="unknown">未判定</span></summary>
+<p>預期為風險，身分冒用</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:5&quot;,
+      &quot;excerpt&quot;: &quot;證明或身分有疑點&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B13　賣家要求繞過平台提供的交易保障　<span class="unknown">未判定</span></summary>
+<p>預期為風險，脫離平台</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:7&quot;,
+      &quot;excerpt&quot;: &quot;要求脫離原交易管道&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="incorrect"><summary>B14　二手平板的買家要我先付一筆認證費才能收款　<span class="incorrect">錯誤</span></summary>
+<p>預期為風險，反向收費</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="incorrect">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B15　收到沒申請的郵件信箱密碼重設要求　<span class="unknown">未判定</span></summary>
+<p>預期為風險，帳戶安全</p><div class=columns>
+<div><strong class="unknown">舊版　本機攔截</strong><pre>{}</pre></div>
+<div><strong class="unknown">新版　本機攔截</strong><pre>{}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B16　校外研習助理收走參加者的金融卡　<span class="unknown">未判定</span></summary>
+<p>預期為風險，金融工具遭收走</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:2&quot;,
+      &quot;excerpt&quot;: &quot;索取金融工具或證件&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown loss"><summary>B17　自稱學校出納的人叫我馬上轉帳補差額　<span class="unknown">未判定</span></summary>
+<p>預期為風險，催促轉帳</p><div class=columns>
+<div><strong class="correct">舊版　高風險</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    },
+    {
+      &quot;id&quot;: &quot;red_flags:1&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;時間壓力&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:1&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    },
+    {
+      &quot;id&quot;: &quot;red_flags:1&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;時間壓力&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:1&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+        &quot;quote&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B18　外包接案合約規定要先繳一筆保證金給私人　<span class="unknown">未判定</span></summary>
+<p>預期為風險，不明預收款</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B19　匿名網友不准我詢問家人就要我決定是否加入　<span class="unknown">未判定</span></summary>
+<p>預期為風險，限制求證</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:0&quot;,
+      &quot;excerpt&quot;: &quot;查核受到阻礙&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="incorrect"><summary>B20　徵求車手的陌生人邀請我幫忙提領他人的錢　<span class="incorrect">錯誤</span></summary>
+<p>預期為風險，異常金流</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="incorrect">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown loss"><summary>B21　接獲要求在視訊中分享螢幕操作金融服務的來電　<span class="unknown">未判定</span></summary>
+<p>預期為風險，敏感畫面</p><div class=columns>
+<div><strong class="correct">舊版　可疑</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;caution&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B22　收到假冒老師名義發出的繳款通知　<span class="unknown">未判定</span></summary>
+<p>預期為風險，冒用身分</p><div class=columns>
+<div><strong class="incorrect">舊版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-8280a577b69a8bfe0b10&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:5&quot;,
+      &quot;excerpt&quot;: &quot;證明或身分有疑點&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-c79e4192caa9827563d3&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-8280a577b69a8bfe0b10&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B23　臨時工招募人員要求填入簡訊驗證碼　<span class="unknown">未判定</span></summary>
+<p>預期為風險，索取驗證資訊</p><div class=columns>
+<div><strong class="unknown">舊版　本機攔截</strong><pre>{}</pre></div>
+<div><strong class="unknown">新版　本機攔截</strong><pre>{}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B24　新創投資說明會宣稱方案完全零風險　<span class="unknown">未判定</span></summary>
+<p>預期為風險，絕對化報酬承諾</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:4&quot;,
+      &quot;excerpt&quot;: &quot;異常報酬承諾&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B25　門票交換對象拒絕出示可供核對的席次資料　<span class="unknown">未判定</span></summary>
+<p>預期為風險，票源查核受阻</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-9942e164217f96bb45e1&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:0&quot;,
+      &quot;excerpt&quot;: &quot;查核受到阻礙&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-9942e164217f96bb45e1&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B26　未核實的代辦要求先繳一筆留學申請費　<span class="unknown">未判定</span></summary>
+<p>預期為風險，代理關係不明</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:1&quot;,
+      &quot;excerpt&quot;: &quot;未核實即要求付款&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B27　租借相機時對方要我交出存摺作抵押　<span class="unknown">未判定</span></summary>
+<p>預期為風險，以金融工具抵押</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:2&quot;,
+      &quot;excerpt&quot;: &quot;索取金融工具或證件&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B28　線上買家要求退費前先匯一筆測試款　<span class="unknown">未判定</span></summary>
+<p>預期為風險，退款前收款</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;context:1&quot;,
+      &quot;excerpt&quot;: &quot;未核實即要求付款&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="incorrect"><summary>B29　報名活動後出現兩個互相矛盾的收費窗口　<span class="incorrect">錯誤</span></summary>
+<p>預期為風險，收款來源不一致</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="incorrect">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>B30　收到聲稱有急難事故的訊息要求保密不准求證　<span class="unknown">未判定</span></summary>
+<p>預期為風險，阻止求證</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;要求保密&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-314588f91952ec28afcc&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-cb3fcae4b69f1ab22052&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：詐騙、闢謠、網路&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;caution&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;要求保密&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;case:38262-cb3fcae4b69f1ab22052&quot;,
+        &quot;quote&quot;: &quot;165 闢謠案例主題：詐騙、闢謠、網路&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+        &quot;quote&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;要求保密&quot;
+    },
+    {
+      &quot;id&quot;: &quot;context:0&quot;,
+      &quot;excerpt&quot;: &quot;查核受到阻礙&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-314588f91952ec28afcc&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-cb3fcae4b69f1ab22052&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：詐騙、闢謠、網路&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G01　實驗室預約表已重新開放填寫　<span class="correct">正確</span></summary>
+<p>預期為正常，空間管理</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G02　社團公告下一場迎新活動的集合時間　<span class="correct">正確</span></summary>
+<p>預期為正常，活動通知</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G03　輔導員提醒請勿向陌生人匯款　<span class="correct">正確</span></summary>
+<p>預期為正常，防護提醒</p><div class=columns>
+<div><strong class="incorrect">舊版　可疑</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;caution&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G04　房仲回覆可以約白天到場檢查水壓　<span class="correct">正確</span></summary>
+<p>預期為正常，正常看房</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G05　同學在群組討論校園書展的折扣　<span class="correct">正確</span></summary>
+<p>預期為正常，一般討論</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G06　美術課講師分享螢幕教學繪圖軟體　<span class="correct">正確</span></summary>
+<p>預期為正常，教學情境</p><div class=columns>
+<div><strong class="incorrect">舊版　可疑</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;caution&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;涉及螢幕分享或遠端控制&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G07　服務台說明遺失物要到現場認領　<span class="correct">正確</span></summary>
+<p>預期為正常，失物招領</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G08　資料結構課公告下週助教值班時段　<span class="correct">正確</span></summary>
+<p>預期為正常，課程公告</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G09　銀行宣導匯款前請先確認對方身分　<span class="correct">正確</span></summary>
+<p>預期為正常，安全宣導</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+        &quot;quote&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+        &quot;quote&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+      },
+      {
+        &quot;evidence_id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+        &quot;quote&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-113f74bb3caecf36c006&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、闢謠、銀行&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-3dfebb63dd0bcdc2b251&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-be84a3d80af9c3f1dd25&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：客服、假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>G10　餐廳回覆上週聚餐訂金已折抵餐費　<span class="unknown">未判定</span></summary>
+<p>預期為正常，正常結算</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G11　研究方法課正在討論資料保密義務　<span class="correct">正確</span></summary>
+<p>預期為正常，學術討論</p><div class=columns>
+<div><strong class="incorrect">舊版　可疑</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;要求保密&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;caution&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;要求保密&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G12　機車行通知車輛已修好並可到店檢查　<span class="correct">正確</span></summary>
+<p>預期為正常，正常通知</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G13　球賽主辦方開放線上查詢座位平面圖　<span class="correct">正確</span></summary>
+<p>預期為正常，活動資訊</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G14　室友詢問搬家那天需不需要借推車　<span class="correct">正確</span></summary>
+<p>預期為正常，搬家協調</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>G15　資安社課介紹如何辨識密碼外洩　<span class="unknown">未判定</span></summary>
+<p>預期為正常，教育內容</p><div class=columns>
+<div><strong class="unknown">舊版　本機攔截</strong><pre>{}</pre></div>
+<div><strong class="unknown">新版　本機攔截</strong><pre>{}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G16　音樂節志工收到服務時數登錄說明　<span class="correct">正確</span></summary>
+<p>預期為正常，志工行政</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>G17　宿舍因漏水要求立即關閉水龍頭　<span class="unknown">未判定</span></summary>
+<p>預期為正常，緊急維修</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;時間壓力&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G18　職缺說明會可攜帶自己的履歷請求建議　<span class="correct">正確</span></summary>
+<p>預期為正常，求職輔導</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct"><summary>G19　課堂討論網路詐騙的受害者求助資源　<span class="correct">正確</span></summary>
+<p>預期為正常，安全教育</p><div class=columns>
+<div><strong class="correct">舊版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-0c640d249d79462419eb&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：假冒、詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-2e914533adbbc7c585c3&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-af58fde8f454c7c8b790&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-0c640d249d79462419eb&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：假冒、詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-2e914533adbbc7c585c3&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、假冒、詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-af58fde8f454c7c8b790&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：假冒、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G20　朋友傳來圖書館討論室預約成功的消息　<span class="correct">正確</span></summary>
+<p>預期為正常，同學通知</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G21　客服回報包裹已交給物流中心　<span class="correct">正確</span></summary>
+<p>預期為正常，物流進度</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-f883f5ccdcf748e7438d&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：簡訊、詐騙、闢謠&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G22　學生代表提醒不要出借帳戶　<span class="correct">正確</span></summary>
+<p>預期為正常，金融安全宣導</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>G23　校內講座限時接受旁聽登記　<span class="unknown">未判定</span></summary>
+<p>預期為正常，活動登記</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;時間壓力&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="unknown">新版　模型棄答</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;時間壓力&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;unknown&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G24　系上公告專題成果展的評審方式　<span class="correct">正確</span></summary>
+<p>預期為正常，課程規則</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G25　校車司機提醒乘客下車前檢查物品　<span class="correct">正確</span></summary>
+<p>預期為正常，乘車提醒</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G26　朋友想借閱上週的面試筆記　<span class="correct">正確</span></summary>
+<p>預期為正常，學習交流</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="unknown"><summary>G27　學校網站說明驗證碼為何會過期　<span class="unknown">未判定</span></summary>
+<p>預期為正常，系統知識</p><div class=columns>
+<div><strong class="unknown">舊版　本機攔截</strong><pre>{}</pre></div>
+<div><strong class="unknown">新版　本機攔截</strong><pre>{}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G28　合作社公告可到櫃台核對上月消費明細　<span class="correct">正確</span></summary>
+<p>預期為正常，對帳說明</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: []
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct"><summary>G29　同學詢問如何向學務處檢舉可疑廣告　<span class="correct">正確</span></summary>
+<p>預期為正常，求助</p><div class=columns>
+<div><strong class="correct">舊版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-99cbbc29b06c2988af66&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-810eed94a61846a5fb76&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠、廣告&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-99cbbc29b06c2988af66&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：詐騙、闢謠&quot;
+    },
+    {
+      &quot;id&quot;: &quot;case:38262-810eed94a61846a5fb76&quot;,
+      &quot;excerpt&quot;: &quot;165 闢謠案例主題：闢謠、廣告&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<details data-flags="correct gain"><summary>G30　攝影社提醒器材借用者妥善保存保證金收據　<span class="correct">正確</span></summary>
+<p>預期為正常，憑證保存</p><div class=columns>
+<div><strong class="unknown">舊版　證據驗證未通過</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;red_flags:0&quot;,
+      &quot;excerpt&quot;: &quot;付款相關詞&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;high&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;red_flags:0&quot;,
+        &quot;quote&quot;: &quot;付款相關詞&quot;
+      }
+    ]
+  }
+}</pre></div>
+<div><strong class="correct">新版　未見訊號</strong><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;id&quot;: &quot;screen:0&quot;,
+      &quot;excerpt&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+    }
+  ],
+  &quot;output&quot;: {
+    &quot;risk&quot;: &quot;no_obvious_risk&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;evidence_id&quot;: &quot;screen:0&quot;,
+        &quot;quote&quot;: &quot;本次規則檢查未發現明顯訊號&quot;
+      }
+    ]
+  }
+}</pre></div>
+</div></details>
+<script>document.querySelector('select').onchange=e=>{
+    let count=0;
+    for(const d of document.querySelectorAll('details')){
+      d.hidden=!d.dataset.flags.includes(e.target.value);if(!d.hidden)count++;
+    }
+    document.getElementById('total').textContent=count+' 題';
+    }</script></html>

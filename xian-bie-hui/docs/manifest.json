@@ -1,0 +1,33 @@
+{
+  "domains": {
+    "dataset_id": "176455",
+    "source_page": "https://data.gov.tw/dataset/176455",
+    "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/29E8E643-88ED-4952-B21E-BD42A3B7108C/resource/5588B708-4232-4C24-9A24-E4771EB5486A/download",
+    "fetched_at": "2026-12-19T04:05:21.839935+00:00",
+    "data_as_of": "2026-11-01",
+    "precision": "month",
+    "row_count": 113991,
+    "accepted_unique": 105971,
+    "rejected": 46,
+    "schema_version": 1,
+    "sha256": "e2dc3430bad98389ef56d247f9710c2339f307878f03f0cfc9bea13e3182e745",
+    "license": "政府資料開放授權條款第1版"
+  },
+  "cases": {
+    "dataset_id": "38262",
+    "source_page": "https://data.gov.tw/dataset/38262",
+    "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/4F4DF9A5-DF4C-4EE8-A50D-869347D38D9E/resource/E88F36B3-F57D-49D5-8289-6A9B16A3F9BE/download",
+    "fetched_at": "2026-12-19T04:05:22.130120+00:00",
+    "data_as_of": "2025-04-26",
+    "precision": "day",
+    "row_count": 89,
+    "accepted_unique": 88,
+    "rejected": 0,
+    "schema_version": 1,
+    "sha256": "03d1cc63b1704fad9535493f2340f249e96851e42e14db49812112c9aab5e8d2",
+    "license": "政府資料開放授權條款第1版"
+  },
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "index_version": 1
+}

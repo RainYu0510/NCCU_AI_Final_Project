@@ -1,0 +1,1641 @@
+{
+  "created": "2026-12-19T09:27:18.534833+00:00",
+  "sha256": "3257f6dbb6981f7a8bedf05956abf0c9ba440c94ce8b266d2d25d2b6ae18cbff",
+  "max_cosine": 0.6433157324790955,
+  "manifest": {
+    "domains": {
+      "dataset_id": "176455",
+      "source_page": "https://data.gov.tw/dataset/176455",
+      "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/29E8E643-88ED-4952-B21E-BD42A3B7108C/resource/5588B708-4232-4C24-9A24-E4771EB5486A/download",
+      "fetched_at": "2026-12-19T04:05:21.839935+00:00",
+      "data_as_of": "2026-11-01",
+      "precision": "month",
+      "row_count": 113991,
+      "accepted_unique": 105971,
+      "rejected": 46,
+      "schema_version": 1,
+      "sha256": "e2dc3430bad98389ef56d247f9710c2339f307878f03f0cfc9bea13e3182e745",
+      "license": "政府資料開放授權條款第1版"
+    },
+    "cases": {
+      "dataset_id": "38262",
+      "source_page": "https://data.gov.tw/dataset/38262",
+      "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/4F4DF9A5-DF4C-4EE8-A50D-869347D38D9E/resource/E88F36B3-F57D-49D5-8289-6A9B16A3F9BE/download",
+      "fetched_at": "2026-12-19T04:05:22.130120+00:00",
+      "data_as_of": "2025-04-26",
+      "precision": "day",
+      "row_count": 89,
+      "accepted_unique": 88,
+      "rejected": 0,
+      "schema_version": 1,
+      "sha256": "03d1cc63b1704fad9535493f2340f249e96851e42e14db49812112c9aab5e8d2",
+      "license": "政府資料開放授權條款第1版"
+    },
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "index_version": 1
+  },
+  "model": null,
+  "groups": {
+    "rules": {
+      "metrics": {
+        "TP": 21,
+        "FP": 9,
+        "TN": 21,
+        "FN": 9,
+        "U_positive": 0,
+        "U_negative": 0,
+        "n": 60,
+        "recall": 0.7,
+        "false_alarm": 0.3,
+        "accuracy": 0.7,
+        "unknown": 0.0,
+        "answered_accuracy": 0.7,
+        "errors": 0,
+        "median_ms": 0.01165
+      },
+      "rows": [
+        {
+          "id": "N09",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 1.0057
+        },
+        {
+          "id": "R24",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0311
+        },
+        {
+          "id": "N25",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0145
+        },
+        {
+          "id": "R12",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0202
+        },
+        {
+          "id": "R17",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0167
+        },
+        {
+          "id": "R21",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0146
+        },
+        {
+          "id": "N26",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0111
+        },
+        {
+          "id": "N29",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0097
+        },
+        {
+          "id": "N04",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.01
+        },
+        {
+          "id": "R20",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.012
+        },
+        {
+          "id": "R10",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0126
+        },
+        {
+          "id": "N07",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.01
+        },
+        {
+          "id": "N02",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0104
+        },
+        {
+          "id": "N16",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.01
+        },
+        {
+          "id": "N01",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0093
+        },
+        {
+          "id": "N20",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0159
+        },
+        {
+          "id": "R04",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0132
+        },
+        {
+          "id": "R22",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0124
+        },
+        {
+          "id": "N21",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0105
+        },
+        {
+          "id": "R05",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0115
+        },
+        {
+          "id": "R30",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0136
+        },
+        {
+          "id": "R11",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0122
+        },
+        {
+          "id": "N30",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0176
+        },
+        {
+          "id": "R23",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0117
+        },
+        {
+          "id": "N12",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0098
+        },
+        {
+          "id": "R25",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0117
+        },
+        {
+          "id": "R01",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0124
+        },
+        {
+          "id": "N15",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0102
+        },
+        {
+          "id": "R26",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0114
+        },
+        {
+          "id": "N23",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.012
+        },
+        {
+          "id": "R19",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0103
+        },
+        {
+          "id": "R29",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0096
+        },
+        {
+          "id": "N10",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0099
+        },
+        {
+          "id": "R27",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0098
+        },
+        {
+          "id": "N19",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0116
+        },
+        {
+          "id": "R13",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0101
+        },
+        {
+          "id": "N06",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.01
+        },
+        {
+          "id": "N13",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0099
+        },
+        {
+          "id": "N03",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0116
+        },
+        {
+          "id": "N24",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0101
+        },
+        {
+          "id": "R14",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0115
+        },
+        {
+          "id": "N17",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0119
+        },
+        {
+          "id": "N28",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0503
+        },
+        {
+          "id": "R03",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0154
+        },
+        {
+          "id": "R28",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0143
+        },
+        {
+          "id": "N08",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0116
+        },
+        {
+          "id": "R06",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0134
+        },
+        {
+          "id": "N05",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0138
+        },
+        {
+          "id": "N22",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0106
+        },
+        {
+          "id": "N14",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0126
+        },
+        {
+          "id": "R07",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0106
+        },
+        {
+          "id": "N27",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0126
+        },
+        {
+          "id": "R09",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0111
+        },
+        {
+          "id": "R15",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0108
+        },
+        {
+          "id": "R16",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0125
+        },
+        {
+          "id": "R18",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0125
+        },
+        {
+          "id": "N18",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0108
+        },
+        {
+          "id": "R02",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0131
+        },
+        {
+          "id": "R08",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0129
+        },
+        {
+          "id": "N11",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "ms": 0.0106
+        }
+      ]
+    },
+    "offline": {
+      "metrics": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0,
+        "U_positive": 30,
+        "U_negative": 30,
+        "n": 60,
+        "recall": 0.0,
+        "false_alarm": 0.0,
+        "accuracy": 0.0,
+        "unknown": 1.0,
+        "answered_accuracy": null,
+        "errors": 0,
+        "median_ms": 16.39685
+      },
+      "rows": [
+        {
+          "id": "N09",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.4284
+        },
+        {
+          "id": "R24",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.3652
+        },
+        {
+          "id": "N25",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.5126
+        },
+        {
+          "id": "R12",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.0345
+        },
+        {
+          "id": "R17",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.1891
+        },
+        {
+          "id": "R21",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.9644
+        },
+        {
+          "id": "N26",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.269
+        },
+        {
+          "id": "N29",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.9313
+        },
+        {
+          "id": "N04",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.9458
+        },
+        {
+          "id": "R20",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.2302
+        },
+        {
+          "id": "R10",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.7758
+        },
+        {
+          "id": "N07",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.6622
+        },
+        {
+          "id": "N02",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 14.8678
+        },
+        {
+          "id": "N16",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.0299
+        },
+        {
+          "id": "N01",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.6555
+        },
+        {
+          "id": "N20",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.128
+        },
+        {
+          "id": "R04",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 21.6169
+        },
+        {
+          "id": "R22",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 20.2882
+        },
+        {
+          "id": "N21",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 18.0745
+        },
+        {
+          "id": "R05",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.9459
+        },
+        {
+          "id": "R30",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 18.7197
+        },
+        {
+          "id": "R11",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.4717
+        },
+        {
+          "id": "N30",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.913
+        },
+        {
+          "id": "R23",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.0561
+        },
+        {
+          "id": "N12",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.9754
+        },
+        {
+          "id": "R25",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.4435
+        },
+        {
+          "id": "R01",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.1816
+        },
+        {
+          "id": "N15",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 14.2139
+        },
+        {
+          "id": "R26",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.7974
+        },
+        {
+          "id": "N23",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 14.9507
+        },
+        {
+          "id": "R19",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.056
+        },
+        {
+          "id": "R29",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 20.104
+        },
+        {
+          "id": "N10",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 18.0165
+        },
+        {
+          "id": "R27",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.4648
+        },
+        {
+          "id": "N19",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.3878
+        },
+        {
+          "id": "R13",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 24.6964
+        },
+        {
+          "id": "N06",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.9412
+        },
+        {
+          "id": "N13",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.1561
+        },
+        {
+          "id": "N03",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.6014
+        },
+        {
+          "id": "N24",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.0503
+        },
+        {
+          "id": "R14",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.6175
+        },
+        {
+          "id": "N17",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.9317
+        },
+        {
+          "id": "N28",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.8954
+        },
+        {
+          "id": "R03",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.6133
+        },
+        {
+          "id": "R28",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.2582
+        },
+        {
+          "id": "N08",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.7685
+        },
+        {
+          "id": "R06",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.385
+        },
+        {
+          "id": "N05",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 19.5862
+        },
+        {
+          "id": "N22",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.8049
+        },
+        {
+          "id": "N14",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.2769
+        },
+        {
+          "id": "R07",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 17.6743
+        },
+        {
+          "id": "N27",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.9238
+        },
+        {
+          "id": "R09",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.9773
+        },
+        {
+          "id": "R15",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.1179
+        },
+        {
+          "id": "R16",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.4087
+        },
+        {
+          "id": "R18",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 16.0673
+        },
+        {
+          "id": "N18",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.9283
+        },
+        {
+          "id": "R02",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 14.6925
+        },
+        {
+          "id": "R08",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 15.8717
+        },
+        {
+          "id": "N11",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "unavailable",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "ms": 14.6729
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先別匯！｜匿名學習測試</title>
+<style>body{max-width:640px;margin:5vh auto;padding:20px;background:#f7f4eb;color:#25241e;font:18px/1.7 "Microsoft JhengHei",sans-serif}h1{font:900 40px serif;border-bottom:4px double;padding-bottom:16px}b{color:#a23422}button,a{font:inherit;display:inline-block;color:white;background:#9f301f;padding:9px 18px;border:0;margin:8px 12px 8px 0;cursor:pointer}button+button{background:#31332b}label{display:block;padding:14px 0}input{width:18px;height:18px}button:disabled{opacity:.5}</style>
+<h1>先別匯！<b>學習測試</b></h1>
+<main aria-live="polite"><p>大學生防詐教育課程專案，約需 10 分鐘。先答 10 題，再完成 3 回合練習，最後答另外 10 題。每題判斷是否有值得警覺的風險訊號。</p>
+<p>全程自願，可隨時關閉退出。測驗不收姓名、不上傳答案。練習網站會保存匿名進度，限在已啟動本機預覽的電腦使用，請開新的私密視窗並確認「AI 未啟用」。三回合由參與者自行確認。完成後自行決定是否提供匿名分數給同學，僅用於課程成效分析。</p>
+<label><input type="checkbox"> 我已了解並同意參與</label><button disabled>開始前測</button></main>
+<script>
+const tests=[
+[
+["校外看房前，出租人拒絕核對身分卻先收費。",1],
+["房屋管理員通知週一檢查公共照明。",0],
+["職涯中心公布實習說明會時間。",0],
+["面試單位要求交出存摺正本保管。",1],
+["陌生賣家不能證明票源，卻阻止向主辦方查詢。",1],
+["演出場館公布散場後的公車資訊。",0],
+["客服建議透過自行開啟的官方應用程式確認訂單。",0],
+["未申請服務卻收到索取登入密碼的來電。",1],
+["校內社團在公告欄貼出下次例會日期。",0],
+["自稱好友者更換帳號後要求借款，拒絕通話核對。",1]
+],[
+["學生宿舍公告本週公共區域消毒時間。",0],
+["代租人無法證明出租權，仍要求先繳押金。",1],
+["工作內容不明的兼職要求先付入職費。",1],
+["學校就業中心開放預約履歷健檢。",0],
+["售票平台公布場館寄物規則。",0],
+["票券賣方只出示圖片並拒絕一切官方核對。",1],
+["陌生客服要求分享螢幕讓他檢視銀行資料。",1],
+["客服提醒透過官方網站自行查閱維修進度。",0],
+["自稱同學的陌生帳戶要求代收不明款項。",1],
+["系辦公告下學期的選課說明會地點。",0]
+]];
+tests[1]=[2,5,9,6,1,3,8,0,7,4].map(i=>tests[1][i]);
+const box=document.querySelector("main"),start=document.querySelector("button");
+document.querySelector("input").onchange=e=>start.disabled=!e.target.checked;
+let phase=0,i=0,scores=[0,0];
+function add(tag,text,fn){const n=document.createElement(tag);n.textContent=text;if(fn)n.onclick=fn;box.append(n);return n}
+function show(){
+box.replaceChildren();
+if(i===10){
+ if(phase===0){
+ add("p","前測完成。請另開練習頁，依推薦完成三個不同回合，不需輸入個資。完成後回到這裡。");
+ const link=add("a","前往本機練習");link.href="http://127.0.0.1:5074/#learn";link.target="_blank";link.rel="noopener";
+ add("button","已完成三回合，開始後測",()=>{phase=1;i=0;show()});
+ }else{
+ add("h2","已完成兩次測驗");
+ add("p","前測 "+scores[0]+" / 10　後測 "+scores[1]+" / 10");
+ add("p","如願意提供結果，請只交給施測者這組分數。不需留下姓名。可選填一點使用感想，請勿包含個人資料。");
+ }return;
+}
+const [text,key]=tests[phase][i];
+add("b",(phase?"後測":"前測")+"　"+(i+1)+" / 10");
+add("h2",text);
+["未見明顯訊號","值得警覺"].forEach((label,v)=>add("button",label,()=>{scores[phase]+=Number(v===key);i++;show()}));
+}
+start.onclick=show;
+</script></html>
+

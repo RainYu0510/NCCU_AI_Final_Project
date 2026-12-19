@@ -1,0 +1,77 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#142c50;--blue:#245be5;--line:#d6e0ef;--muted:#516783}
+body{margin:0;color:var(--ink);background:radial-gradient(#cbdcf3 .85px,transparent 1px) 0 0/20px 20px,#eff6ff;font:16px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
+svg{width:1.28em;height:1.28em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}.defs{position:absolute;width:0;height:0}
+a,button,label{cursor:pointer}a{text-decoration:none;color:inherit}
+button,textarea{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);padding:9px 16px;border-radius:12px;font-weight:700}
+button:hover,.choice:hover,.examples button:hover{background:#eef4ff;border-color:#7096f4;color:#1847c6}
+button:disabled{opacity:.58;cursor:wait}
+:focus-visible{outline:3px solid #bf6900;outline-offset:4px}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,nav,nav a,.logo,.phone,.primary,.row,.examples,.bottom,#payments,.choice,.kicker{display:flex;align-items:center;gap:10px}
+.bar{max-width:1180px;padding:0 32px;margin:auto;justify-content:space-between;min-height:80px}
+.logo{font-size:25px;font-weight:1000;letter-spacing:-1px;gap:9px}.logo svg{color:#fff;background:var(--blue);border-radius:13px;padding:6px;width:41px;height:41px;transform:rotate(-7deg)}
+nav{gap:32px}nav a{height:80px;font-weight:bold;color:var(--muted);border-bottom:3px solid transparent;padding:3px 6px 0}
+nav a[aria-current],nav a:hover{border-color:var(--blue);color:var(--blue)}
+.phone{border:1px solid #bfcee2;border-radius:30px;font-weight:bold;font-size:14px;padding:7px 14px;gap:6px}.phone:hover{color:var(--blue)}
+main{width:min(904px,92%);margin:36px auto 70px}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:0 34px;gap:8px}
+.hero img{width:36%;height:auto;align-self:end;transform:translateY(3px)}
+.kicker{font-weight:800;color:#2457ca;font-size:15px;letter-spacing:2px}
+.kicker:before{content:"";width:26px;height:3px;background:currentColor}
+h1{font-size:clamp(32px,4.15vw,53px);font-weight:1000;letter-spacing:-2px;line-height:1.25;margin:9px 0 12px}
+mark{color:inherit;background:linear-gradient(transparent 68%,#ffda61 68% 94%,transparent 94%)}
+p{margin:7px 0;color:var(--muted);overflow-wrap:anywhere}
+#intro{font-size:17px}
+.panel{background:#fff;position:relative;border:1px solid #cbd9ed;box-shadow:0 10px 30px #2549810e,0 3px 0 #d4e2f5;border-radius:24px;padding:30px 36px}
+.row,.bottom{justify-content:space-between}.row label,h2{font-weight:800;font-size:20px}
+.link{border:none;color:#516783;padding:5px 8px;font-size:14px}
+.entry{position:relative;margin:13px 0}
+textarea{display:block;width:100%;resize:vertical;background:#f9fbff;border:1.5px solid #c5d3e8;padding:16px 18px;border-radius:14px;min-height:108px}
+#message{height:166px;padding-bottom:38px}
+textarea::placeholder{color:#617691}
+#counter{position:absolute;right:18px;bottom:9px;color:var(--muted);background:#f9fbff}
+.examples{color:var(--muted);font-size:14px;flex-wrap:wrap;gap:8px}.examples span{margin-right:4px}
+.examples button{color:#2652ae;background:#edf4ff;border:1px solid transparent;border-radius:22px;padding:5px 13px}
+.bottom{margin-top:24px;border-top:1px solid #e1e8f4;padding-top:21px}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+legend{font-weight:bold;padding:0;margin-bottom:9px}
+#payments{gap:22px}#payments label,.choice{display:flex;align-items:center;gap:7px}
+input{accent-color:var(--blue);width:18px;height:18px;margin:0;flex:none}
+.primary{justify-content:center;color:white;background:var(--blue);border:1px solid #204bd6;padding:14px 36px;font-size:18px;box-shadow:0 4px 0 #173fac}
+.primary:hover{background:#164ccf;color:white}
+#privacy,details{text-align:center;color:#516783;font-size:14px}
+#privacy{margin:24px 0 6px}#privacy svg{margin-right:6px}summary{cursor:pointer;font-weight:700}details p{text-align:left;max-width:660px;margin:12px auto}
+#notice:not(:empty){margin-top:18px;background:#fff4cb;padding:14px;border-radius:12px}
+#results{margin-top:20px}h2,h3{margin:0 0 10px}h3{font-size:17px;margin-top:18px}
+.panel h2{font-size:24px}.panel h2:focus,h1:focus{outline:none}
+.group{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 6px}
+.choice{border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:7px 0}
+.choice:has(:checked){border-color:var(--blue);background:#edf4ff}
+#learn fieldset{margin:18px 0}
+.note{background:#edf4ff;color:#224d9e;padding:14px 18px;border-radius:12px;margin:14px 0}
+.stat{border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+#results a{color:#1847c6;text-decoration:underline}
+#results li{margin:6px 0}
+.high,.caution{color:#ac4211}section,h2,#notice{scroll-margin-top:22px}
+@media(max-width:800px){
+.bar{flex-wrap:wrap;padding:13px 4% 0;gap:4px}.logo{font-size:21px}.logo svg{width:34px;height:34px}.phone{font-size:13px}
+nav{width:100%;order:3;justify-content:space-around;gap:2px}nav a{font-size:14px;gap:5px;height:48px;padding-inline:0}
+main{margin-top:22px}.hero{padding:0 10px}.hero>div{padding-bottom:16px}.hero img{width:32%}
+.panel{padding:20px;border-radius:18px}.bottom{align-items:stretch;flex-direction:column;gap:19px}.primary{width:100%}
+#payments{justify-content:space-between;gap:4px;font-size:14px}#payments label{gap:4px}
+}
+@media(max-width:590px){
+.hero{position:relative;min-height:144px}.hero img{position:absolute;width:39%;right:-1%;bottom:0}
+h1{font-size:clamp(26px,7vw,35px);letter-spacing:-1px}mark{display:table}
+.kicker{font-size:12px}#intro{font-size:14px;max-width:61%}.hero>div{width:100%}
+.examples{gap:5px;font-size:13px}.examples button{padding:6px 9px}.examples span{width:100%}
+#message{height:142px}.panel{padding:17px}.bottom{margin-top:17px;padding-top:14px}#privacy{font-size:13px}
+.group button{flex:1 0 auto}.group .primary{flex-basis:100%}
+}
+@media(max-width:360px){nav svg{display:none}#payments{flex-wrap:wrap;gap:10px}.examples button{padding:5px}}
+
+#learn form+button{margin-top:18px;font-size:14px;color:var(--muted)}
+#results details{text-align:left;margin-top:14px}
+@media(max-width:590px){#intro{text-wrap:balance}#payments label{min-height:35px}}
+

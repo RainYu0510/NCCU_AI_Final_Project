@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先別匯！｜余萬崧・AI 期末專案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242820;background:#dad8ce;font:16px/1.72 "Microsoft JhengHei",sans-serif;--r:#a33220;--paper:#faf7ee}
+article{background:var(--paper);position:relative;width:210mm;height:296mm;padding:14mm 16mm;margin:20px auto;break-after:page}article:last-child{break-after:auto}
+header,footer,.flex{display:flex;justify-content:space-between;gap:16px;align-items:center}
+header{border-bottom:4px double;padding-bottom:9px;font-size:14px;font-weight:700;letter-spacing:2px}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid;padding-top:7px;font-size:13px}
+h1,h2,h3{font-family:"PMingLiU","Songti TC",serif;font-weight:900;line-height:1.23;margin:22px 0 14px}h1{font-size:76px;letter-spacing:-3px}h2{font-size:36px}h3{font-size:23px}
+b,a,.r{color:var(--r)}a{overflow-wrap:anywhere;text-underline-offset:4px}p{margin:10px 0}small,figcaption{font-size:13px;color:#565948;line-height:1.6;display:block;margin:6px 0}
+.lead{font-size:19px;line-height:1.6}.note{border-left:4px solid var(--r);padding:10px 16px;background:#f1ebdb;margin:18px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:23px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:19px 0}.links>*{border:1px solid var(--r);padding:11px;text-align:center;color:var(--r);font-weight:bold}.links a{background:var(--r);color:white}
+figure{margin:12px 0}img{display:block;width:100%;border:1px solid #cac6b7}table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px;text-align:left}th,td{padding:8px 6px;border-bottom:1px solid #c9c6b8}th{border-top:1px solid}td:first-child{font-weight:bold}
+pre{padding:13px 16px;background:#efecdf;white-space:pre-wrap;word-break:break-word;font:14px/1.6 Consolas,"Microsoft JhengHei",sans-serif;margin:8px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}.crop{overflow:hidden;border:1px solid #bdb7a5;height:420px}.crop img{border:0}.before img{margin-top:-48%}.after img{margin-top:-191%}
+aside{max-width:210mm;margin:15px auto;padding:16px;background:white}input,textarea,button{font:inherit;padding:7px}input,textarea{width:100%;margin:3px 0 8px}button{cursor:pointer;border:none;background:var(--r);color:white;margin-right:5px}summary{cursor:pointer}#own{white-space:pre-wrap;overflow-wrap:anywhere}
+@page{size:A4;margin:0}@media print{aside{display:none}body{background:white;print-color-adjust:exact}article{margin:0}}
+@media screen and (max-width:800px){article{width:100%;padding:5%;height:auto;margin:14px 0}footer{position:static;margin-top:30px}.cols,.duo{grid-template-columns:1fr}h1{font-size:54px}h2{font-size:28px}table{font-size:12px}td,th{padding:6px 3px}header{letter-spacing:0}.crop{height:auto}.crop img{margin:0}pre{font-size:13px}.phones{max-width:330px;margin:auto}}
+article:nth-of-type(4) figure img{width:80%;margin:auto}article:nth-of-type(4) h3{margin:12px 0 6px}
+article:nth-of-type(5) figure{min-width:0}
+@media print,screen and (min-width:801px){
+article:nth-of-type(5) figure img{height:482px;object-fit:cover;object-position:50% 91%}
+#own{font-size:14px;line-height:1.42}
+article:nth-of-type(6) .note{margin:12px 0}
+article:nth-of-type(6) td,article:nth-of-type(6) th{padding:6px 5px}
+}
+@media screen and (max-width:620px){article:nth-of-type(5)>div:first-of-type{display:block!important}}
+</style></head><body>
+<aside><details open><summary><b>交件前編輯</b>　此區不會列印</summary>
+<p>填好後可匯出 PDF 或下載含圖片的單檔網頁。補填內容只留在目前頁面，未填齊可先存草稿。公開連結請先以未登入視窗試開。</p>
+<label>三分鐘內的 YouTube 影片<input type="url" id="yt" placeholder="https://youtu.be/…"></label>
+<label>實作網站或公開程式與成果資料夾<input type="url" id="site" placeholder="https://…"></label>
+<label>原始 Prompt 與生成結果截圖資料夾<input type="url" id="proof" placeholder="https://…"></label>
+<label>本人理解與反思（請以自己的話寫，建議 100 字內）<textarea id="mine" maxlength="120" rows="2" placeholder="舉一個你改過的地方，解釋原因、結果與限制。"></textarea></label>
+<button onclick="draft()">儲存可編輯草稿</button><button onclick="save(false)">列印／另存 PDF</button><button onclick="save(true)">下載交件網頁</button><span id="err" role="status"></span>
+</details></aside>
+<article><header><span>校園生活誌　／　AI 期末專案</span><b>大學生防詐學長</b></header>
+<h1>先別匯<span class="r">！</span></h1>
+<div class="flex"><strong>余萬崧　｜　大同大學資訊工程學系</strong><span>網頁應用 · 非 Colab</span></div>
+<p class="lead">面試前被要求先付保證金，該怎麼辦？<br>從一則可疑訊息出發，練習看懂風險、查核來源，再決定下一步。</p>
+<div class="links"><span id="video">YouTube 影片 · 待補連結</span><span id="work">專案實作 · 待補連結</span></div>
+<figure><img src="home1280.png" alt="校刊風查證首頁"><figcaption>圖 01　查證首頁。可輸入文字或網址、選擇付款狀態，也能從虛構範例開始。圖中使用離線預覽。</figcaption></figure>
+<p>本專案將警政署資料、規則檢查與生成式 AI 結合，提供訊息查證與四類情境訓練。使用者可以追溯判斷依據，也能練習遇到類似情境時如何應對。</p>
+<footer>先別匯！　／　專案介紹<span>01　／　06</span></footer></article>
+<article><header>一　／　模型與資料<b>技術設計</b></header>
+<h2>一則訊息，如何變成查證結果？</h2>
+<p class="lead">先在本機找線索，再讓模型根據可追溯的摘要提出判斷。最後由程式逐項核對引用，決定能否顯示結論。</p>
+<h3>使用的模型與工具</h3>
+<table><tr><th style="width:34%">元件</th><th>在專案中的任務</th></tr>
+<tr><td>OpenAI GPT-4o-mini</td><td>透過 Responses API 輸出風險等級與證據編號。訓練時可從固定教材中選擇優先講解的重點與追問。</td></tr>
+<tr><td>多語 MiniLM</td><td>將中文查詢與案例標題轉為 384 維向量，供本機比較語意相近程度。模型全名見頁末。</td></tr>
+<tr><td>FAISS CPU</td><td>搜尋相近案例，取餘弦相似度至少 0.55 的前三筆。這是檢索工具，命中僅代表主題接近。</td></tr>
+<tr><td>Flask 與 SQLite</td><td>負責網頁 API、匿名練習、計分與進度保存。查證和反思原文不寫入資料庫。</td></tr></table>
+<h3>資料從哪裡來？</h3>
+<div class="cols"><div><b>105,971 個網域</b><p>從<a href="https://data.gov.tw/dataset/176455">警政署涉詐網站清單</a>的 113,991 列資料中去重與清理。僅比對網域，不瀏覽待查網站。資料涵蓋至 2026 年 11 月。</p></div>
+<div><b>88 個案例標題</b><p>取自<a href="https://data.gov.tw/dataset/38262">警政署 165 闢謠專區</a>的 89 筆資料。最新案例發布日為 2025 年 4 月 26 日，頁面會提示資料過舊。</p></div></div>
+<div class="note"><b>資訊最小化的代價</b><br>查證時，模型只能看到固定訊號與案例主題，無法看見完整對話。這減少個資外傳，也會讓「請匯款」和「不要匯款」等句子失去部分語境，因此另加本機否定詞檢查。</div>
+<small>向量模型　sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2<br>資料於 2026 年 12 月 19 日取得，適用政府資料開放授權條款第 1 版。模型與批次版本記錄於 docs/manifest.json。</small>
+<footer>先別匯！　／　模型與資料<span>02　／　06</span></footer></article>
+<article><header>二　／　專案目的<b>校園情境</b></header>
+<h2>模型說「無法判定」，使用者該怎麼做？</h2>
+<p class="lead">大學生第一次租屋、打工或買二手票，可能不知道該核對什麼。這個網站要回答兩個問題：哪裡需要小心？我現在能做什麼？</p>
+<div class="duo">
+<figure><b>調整前　／　離線預覽</b><div class="crop before"><img src="before.png" alt="原始介面僅提示付款相關詞"></div><figcaption>圖 02　使用者提供的原始畫面節錄。離線版沒有呼叫模型，結果只列出「付款相關詞」。</figcaption></figure>
+<figure><b>調整後　／　實際 API 查證</b><div class="crop after"><img src="live-job.png" alt="求職收費警示及模型判定"></div><figcaption>圖 03　同一輸入的 AI 版實測節錄。畫面先提醒暫停付款，再列出 AI 仍無法判定的狀態。</figcaption></figure></div>
+<h3>把當下能做的事放在最前面</h3>
+<p>輸入「兼職面試前，對方要求先繳保證金。」時，本機辨識求職與收費的組合，建議先向學校職涯中心或獨立找到的雇主聯絡管道核實。若已付款，行動卡優先提示聯絡銀行和保留紀錄。</p>
+<p>兩張圖使用不同執行模式，展示的是資訊呈現的調整。它們不能證明模型正確率提高，也不能證明該訊息一定是詐騙。</p>
+<footer>先別匯！　／　查證流程<span>03　／　06</span></footer></article>
+<article><header>三　／　調整與引導<b>模型輸入與輸出</b></header>
+<h2>相同判斷，為什麼一次被退回？</h2>
+<p>第二輪 G02 的情境為「社團公告下一場迎新活動的集合時間」。兩版收到相同的本機摘要，模型都判為未見明顯訊號。舊版沒有列出證據，程式因此拒絕顯示結論。</p>
+<h3>舊版指令節錄</h3><pre>只有無訊號摘要可判 no_obvious_risk。</pre>
+<h3>新版指令節錄</h3><pre>唯一直接證據是 screen:0，判 no_obvious_risk，仍須回傳一筆 findings，例如
+{"risk":"no_obvious_risk","findings":[{"evidence_id":"screen:0","quote":"本次規則檢查未發現明顯訊號"}]}</pre>
+<figure><img src="trace.png" alt="實驗結果檢視器 G02 新舊版引用比較"><figcaption>圖 04　實驗檢視器截圖。由已保存的真實 API 回覆呈現，左側 findings 為空，右側包含原始摘要的編號與逐字引文。</figcaption></figure>
+<div class="note"><b>Reflection 如何檢查？</b><br>程式確認引用編號存在、引文與直接證據完全一致，再檢查風險等級是否符合規則。相似案例只能作為背景。若證據不符，系統保留「無法判定」。</div>
+<small>完整指令分別在 experiments/baseline_provider.py 與 app/providers/configured.py。G02 的輸入與輸出保存在 experiments/paired_models.json。AI 協作介面截圖請見末頁連結。</small>
+<footer>先別匯！　／　提示調整<span>04　／　06</span></footer></article>
+<article><header>三　／　調整與引導<b>互動訓練</b></header>
+<h2>從查一則訊息，到練一次判斷</h2>
+<p>若查證內容明確屬於租屋、打工、購票或客服其中一類，網站會推薦該主題的練習。只有分類會帶入練習，不會保存原始訊息。以下截圖來自瀏覽器測試，使用固定教材。</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+<figure><img src="training390.png" alt="租屋練習題目"><figcaption>圖 05（節錄）　選出安全行動，再勾選可疑之處。</figcaption></figure>
+<figure><img src="coach390.png" alt="作答後的分數及反問"><figcaption>圖 06（節錄）　回顧漏掉的訊號，再用自己的話說明。</figcaption></figure>
+<figure><img src="progress390.png" alt="匿名進度"><figcaption>圖 07（節錄）　依未滿分回合安排後續練習。</figcaption></figure></div>
+<h3>選對安全行動，為什麼只拿 75 分？</h3>
+<p>租屋題中，選擇先看房並核對出租權可得 50 分。風險辨識只勾選「催促付款」，漏掉「出租權不明」，因此取得 25 分。兩項合計 75 分。</p>
+<p>答題後的追問不計分。程式依本機概念比對提供候選問題，AI 可挑選追問重點。分數由後端固定公式計算，重送相同答案不會重複計分。</p>
+<footer>先別匯！　／　情境練習<span>05　／　06</span></footer></article>
+<article><header>四　／　最終成果<b>成效與限制</b></header>
+<h2>答對更多題，卻抓到更少風險</h2>
+<p>完成雙模式網頁、八道虛構題、匿名進度與兩輪實驗。每輪各有 30 則風險、30 則正常的自編情境。兩輪題目不同，以下只比較同一輪內的結果。</p>
+<h3>第一輪　／　三種方式</h3>
+<table><tr><th>版本</th><th>答對</th><th>未判定</th><th>風險召回</th><th>正常誤報</th></tr>
+<tr><td>純規則</td><td>42 / 60</td><td>0</td><td>21 / 30</td><td>9 / 30</td></tr>
+<tr><td>純 GPT-4o-mini</td><td>58 / 60</td><td>0</td><td>30 / 30</td><td>2 / 30</td></tr>
+<tr><td>完整系統</td><td>7 / 60</td><td>51</td><td>5 / 30</td><td>2 / 30</td></tr></table>
+<p>純模型可以閱讀整段虛構文字，完整系統只能閱讀工具摘要。完整系統有 45 題未通過證據驗證，另有 6 題因敏感詞未送出，促使第二輪調整提示與語境規則。</p>
+<h3>第二輪　／　新題配對測試</h3>
+<table><tr><th>版本</th><th>答對</th><th>未判定</th><th>風險召回</th><th>正常誤報</th></tr>
+<tr><td>舊版</td><td>6 / 60</td><td>50</td><td>4 / 30</td><td>3 / 30</td></tr>
+<tr><td>新版</td><td>26 / 60</td><td>31</td><td>1 / 30</td><td>0 / 30</td></tr></table>
+<div class="note"><b>新版在 30 則風險中只判對 1 則。</b>另外 26 則無法判定，3 則被判為未見明顯訊號。雖然本機提示命中 27 則，仍不能把它算成模型判對。新版整體正確率升至 43.3%，主要改善集中在正常題。</div>
+<p>實驗後另將本機警示前移，尚未重測此改動。專案通過 53 項自動化測試，未完成真人前後測，不能推論能降低受騙率。</p>
+<small>AI 協作揭露　Codex 協助規劃、程式、介面、除錯、自編題庫、測試、統計與本報告草擬。GPT-4o-mini 用於查證及教練選題。<span id="evidence">原始操作截圖連結待補。</span></small>
+<p id="own">本人理解與反思待作者補充。</p>
+<footer>先別匯！　／　成果與限制<span>06　／　06</span></footer></article>
+<script>
+function draft(){
+ const copy=document.documentElement.cloneNode(true);
+ for(const input of document.querySelectorAll("input,textarea")){
+  const node=copy.querySelector("#"+input.id);
+  if(input.tagName==="INPUT")node.setAttribute("value",input.value);else node.textContent=input.value;
+ }
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!doctype html>"+copy.outerHTML],{type:"text/html;charset=utf-8"}));a.download="先別匯-可編輯草稿.html";a.click();
+}
+function save(download){
+ const $=id=>document.getElementById(id);
+ const fields=[['yt','video','YouTube 介紹影片 ↗'],['site','work','專案實作與程式 ↗'],['proof','evidence','AI 操作紀錄 ↗']];
+ const out=[];
+ for(const [id,target,label] of fields){
+   try{const u=new URL($(id).value.trim());if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.')||id==='yt'&&!/^(www\.|m\.)?(youtube\.com|youtu\.be)$/.test(u.hostname))throw Error();
+   if(id==="yt"){
+    const vid=u.hostname.endsWith("youtu.be")?u.pathname.slice(1):u.pathname==="/watch"?u.searchParams.get("v"):u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]+)$/)?.[1];
+    if(!/^[\w-]{11}$/.test(vid||""))throw Error();
+   }
+   const a=document.createElement('a');a.href=u.href;a.id=target;a.textContent=label;a.rel='noopener noreferrer';a.target='_blank';out.push([target,a]);}
+   catch(e){$('err').textContent='請確認 HTTPS 連結，YouTube 須填影片本身的網址。';$(id).focus();return}
+ }
+ if(!$('mine').value.trim()){$('mine').focus();$('err').textContent='請補上本人理解。';return}
+ for(const [id,a] of out)$(id).replaceWith(a);
+ $('own').textContent='本人反思　'+$('mine').value.trim();
+ if(!download){window.print();return}
+ const copy=document.documentElement.cloneNode(true);copy.querySelector('aside').remove();copy.querySelector('script').remove();
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'}));a.download='先別匯-余萬崧.html';a.click();
+}
+</script></body></html>
+
+

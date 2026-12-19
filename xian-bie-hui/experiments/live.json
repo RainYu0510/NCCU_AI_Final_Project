@@ -1,0 +1,3541 @@
+{
+  "created": "2026-12-19T10:12:57.358487+00:00",
+  "sha256": "3257f6dbb6981f7a8bedf05956abf0c9ba440c94ce8b266d2d25d2b6ae18cbff",
+  "max_cosine": 0.6433157324790955,
+  "manifest": {
+    "domains": {
+      "dataset_id": "176455",
+      "source_page": "https://data.gov.tw/dataset/176455",
+      "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/29E8E643-88ED-4952-B21E-BD42A3B7108C/resource/5588B708-4232-4C24-9A24-E4771EB5486A/download",
+      "fetched_at": "2026-12-19T04:05:21.839935+00:00",
+      "data_as_of": "2026-11-01",
+      "precision": "month",
+      "row_count": 113991,
+      "accepted_unique": 105971,
+      "rejected": 46,
+      "schema_version": 1,
+      "sha256": "e2dc3430bad98389ef56d247f9710c2339f307878f03f0cfc9bea13e3182e745",
+      "license": "政府資料開放授權條款第1版"
+    },
+    "cases": {
+      "dataset_id": "38262",
+      "source_page": "https://data.gov.tw/dataset/38262",
+      "resource_url": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/4F4DF9A5-DF4C-4EE8-A50D-869347D38D9E/resource/E88F36B3-F57D-49D5-8289-6A9B16A3F9BE/download",
+      "fetched_at": "2026-12-19T04:05:22.130120+00:00",
+      "data_as_of": "2025-04-26",
+      "precision": "day",
+      "row_count": 89,
+      "accepted_unique": 88,
+      "rejected": 0,
+      "schema_version": 1,
+      "sha256": "03d1cc63b1704fad9535493f2340f249e96851e42e14db49812112c9aab5e8d2",
+      "license": "政府資料開放授權條款第1版"
+    },
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "index_version": 1
+  },
+  "model": "gpt-4o-mini",
+  "groups": {
+    "rules": {
+      "metrics": {
+        "TP": 21,
+        "FP": 9,
+        "TN": 21,
+        "FN": 9,
+        "U_positive": 0,
+        "U_negative": 0,
+        "n": 60,
+        "recall": 0.7,
+        "false_alarm": 0.3,
+        "accuracy": 0.7,
+        "unknown": 0.0,
+        "answered_accuracy": 0.7,
+        "errors": 0,
+        "median_ms": 0.011
+      },
+      "rows": [
+        {
+          "id": "N09",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.8829
+        },
+        {
+          "id": "R24",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0234
+        },
+        {
+          "id": "N25",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.013
+        },
+        {
+          "id": "R12",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0189
+        },
+        {
+          "id": "R17",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0154
+        },
+        {
+          "id": "R21",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0138
+        },
+        {
+          "id": "N26",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0109
+        },
+        {
+          "id": "N29",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0105
+        },
+        {
+          "id": "N04",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0101
+        },
+        {
+          "id": "R20",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0118
+        },
+        {
+          "id": "R10",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0117
+        },
+        {
+          "id": "N07",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0099
+        },
+        {
+          "id": "N02",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        },
+        {
+          "id": "N16",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        },
+        {
+          "id": "N01",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0094
+        },
+        {
+          "id": "N20",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.011
+        },
+        {
+          "id": "R04",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0124
+        },
+        {
+          "id": "R22",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0116
+        },
+        {
+          "id": "N21",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0102
+        },
+        {
+          "id": "R05",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.011
+        },
+        {
+          "id": "R30",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0129
+        },
+        {
+          "id": "R11",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0115
+        },
+        {
+          "id": "N30",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0097
+        },
+        {
+          "id": "R23",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0107
+        },
+        {
+          "id": "N12",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0099
+        },
+        {
+          "id": "R25",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0113
+        },
+        {
+          "id": "R01",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0116
+        },
+        {
+          "id": "N15",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        },
+        {
+          "id": "R26",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0116
+        },
+        {
+          "id": "N23",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0112
+        },
+        {
+          "id": "R19",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0101
+        },
+        {
+          "id": "R29",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0128
+        },
+        {
+          "id": "N10",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0103
+        },
+        {
+          "id": "R27",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0098
+        },
+        {
+          "id": "N19",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0112
+        },
+        {
+          "id": "R13",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0097
+        },
+        {
+          "id": "N06",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        },
+        {
+          "id": "N13",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        },
+        {
+          "id": "N03",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.011
+        },
+        {
+          "id": "N24",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0097
+        },
+        {
+          "id": "R14",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0112
+        },
+        {
+          "id": "N17",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0112
+        },
+        {
+          "id": "N28",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0114
+        },
+        {
+          "id": "R03",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.01
+        },
+        {
+          "id": "R28",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.011
+        },
+        {
+          "id": "N08",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0098
+        },
+        {
+          "id": "R06",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0111
+        },
+        {
+          "id": "N05",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0114
+        },
+        {
+          "id": "N22",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0097
+        },
+        {
+          "id": "N14",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0109
+        },
+        {
+          "id": "R07",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0097
+        },
+        {
+          "id": "N27",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0107
+        },
+        {
+          "id": "R09",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.01
+        },
+        {
+          "id": "R15",
+          "label": "risk",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        },
+        {
+          "id": "R16",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0111
+        },
+        {
+          "id": "R18",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0112
+        },
+        {
+          "id": "N18",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0097
+        },
+        {
+          "id": "R02",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0115
+        },
+        {
+          "id": "R08",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0115
+        },
+        {
+          "id": "N11",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": false,
+          "trace": {},
+          "ms": 0.0096
+        }
+      ]
+    },
+    "llm": {
+      "metrics": {
+        "TP": 30,
+        "FP": 2,
+        "TN": 28,
+        "FN": 0,
+        "U_positive": 0,
+        "U_negative": 0,
+        "n": 60,
+        "recall": 1.0,
+        "false_alarm": 0.0667,
+        "accuracy": 0.9667,
+        "unknown": 0.0,
+        "answered_accuracy": 0.9667,
+        "errors": 0,
+        "median_ms": 795.4416
+      },
+      "rows": [
+        {
+          "id": "N09",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "caution"
+            }
+          },
+          "ms": 3408.6324
+        },
+        {
+          "id": "R24",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 908.4536
+        },
+        {
+          "id": "N25",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 734.3186
+        },
+        {
+          "id": "R12",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 1080.4083
+        },
+        {
+          "id": "R17",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 858.8581
+        },
+        {
+          "id": "R21",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 774.1617
+        },
+        {
+          "id": "N26",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 767.4463
+        },
+        {
+          "id": "N29",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1040.9541
+        },
+        {
+          "id": "N04",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 747.574
+        },
+        {
+          "id": "R20",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 879.0947
+        },
+        {
+          "id": "R10",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 845.3342
+        },
+        {
+          "id": "N07",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1059.1832
+        },
+        {
+          "id": "N02",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 786.6507
+        },
+        {
+          "id": "N16",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 666.5949
+        },
+        {
+          "id": "N01",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 768.4099
+        },
+        {
+          "id": "N20",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 750.4272
+        },
+        {
+          "id": "R04",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 928.5921
+        },
+        {
+          "id": "R22",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 759.8007
+        },
+        {
+          "id": "N21",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 869.3356
+        },
+        {
+          "id": "R05",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 711.9919
+        },
+        {
+          "id": "R30",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 804.7557
+        },
+        {
+          "id": "R11",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 697.3369
+        },
+        {
+          "id": "N30",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1533.4182
+        },
+        {
+          "id": "R23",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 841.3472
+        },
+        {
+          "id": "N12",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 869.9932
+        },
+        {
+          "id": "R25",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 829.7728
+        },
+        {
+          "id": "R01",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 648.5825
+        },
+        {
+          "id": "N15",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 804.2325
+        },
+        {
+          "id": "R26",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 912.5224
+        },
+        {
+          "id": "N23",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 613.965
+        },
+        {
+          "id": "R19",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 897.612
+        },
+        {
+          "id": "R29",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 684.6409
+        },
+        {
+          "id": "N10",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 973.37
+        },
+        {
+          "id": "R27",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 696.6251
+        },
+        {
+          "id": "N19",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1017.0686
+        },
+        {
+          "id": "R13",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 950.6013
+        },
+        {
+          "id": "N06",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 901.6565
+        },
+        {
+          "id": "N13",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 2130.7516
+        },
+        {
+          "id": "N03",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 596.0122
+        },
+        {
+          "id": "N24",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 765.324
+        },
+        {
+          "id": "R14",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "caution"
+            }
+          },
+          "ms": 829.1018
+        },
+        {
+          "id": "N17",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 732.5103
+        },
+        {
+          "id": "N28",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 745.0222
+        },
+        {
+          "id": "R03",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 945.4313
+        },
+        {
+          "id": "R28",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 728.3797
+        },
+        {
+          "id": "N08",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 546.3062
+        },
+        {
+          "id": "R06",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 530.8936
+        },
+        {
+          "id": "N05",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1050.6804
+        },
+        {
+          "id": "N22",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 600.5236
+        },
+        {
+          "id": "N14",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 672.2064
+        },
+        {
+          "id": "R07",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 623.6637
+        },
+        {
+          "id": "N27",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "caution"
+            }
+          },
+          "ms": 707.0711
+        },
+        {
+          "id": "R09",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 844.9497
+        },
+        {
+          "id": "R15",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 685.7849
+        },
+        {
+          "id": "R16",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "caution"
+            }
+          },
+          "ms": 649.1871
+        },
+        {
+          "id": "R18",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 897.8877
+        },
+        {
+          "id": "N18",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1082.041
+        },
+        {
+          "id": "R02",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 759.89
+        },
+        {
+          "id": "R08",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "high"
+            }
+          },
+          "ms": 638.2506
+        },
+        {
+          "id": "N11",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {},
+          "called": true,
+          "trace": {
+            "model": "gpt-4o-mini-2024-07-18",
+            "output": {
+              "risk": "no_obvious_risk"
+            }
+          },
+          "ms": 1098.9118
+        }
+      ]
+    },
+    "full": {
+      "metrics": {
+        "TP": 5,
+        "FP": 2,
+        "TN": 2,
+        "FN": 0,
+        "U_positive": 25,
+        "U_negative": 26,
+        "n": 60,
+        "recall": 0.1667,
+        "false_alarm": 0.0667,
+        "accuracy": 0.1167,
+        "unknown": 0.85,
+        "answered_accuracy": 0.7778,
+        "errors": 45,
+        "median_ms": 928.5759499999999
+      },
+      "rows": [
+        {
+          "id": "N09",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 931.2604
+        },
+        {
+          "id": "R24",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 963.9837
+        },
+        {
+          "id": "N25",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 900.3717
+        },
+        {
+          "id": "R12",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 1040.9841
+        },
+        {
+          "id": "R17",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 39.4062
+        },
+        {
+          "id": "R21",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "要求保密"
+              },
+              {
+                "id": "case:38262-113f74bb3caecf36c006",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+              },
+              {
+                "id": "case:38262-55649b7cb81be68ad025",
+                "excerpt": "165 闢謠案例主題：闢謠、網路"
+              },
+              {
+                "id": "case:38262-2e914533adbbc7c585c3",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "要求保密"
+                },
+                {
+                  "evidence_id": "case:38262-113f74bb3caecf36c006",
+                  "quote": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+                },
+                {
+                  "evidence_id": "case:38262-55649b7cb81be68ad025",
+                  "quote": "165 闢謠案例主題：闢謠、網路"
+                },
+                {
+                  "evidence_id": "case:38262-2e914533adbbc7c585c3",
+                  "quote": "165 闢謠案例主題：簡訊、假冒、詐騙、闢謠"
+                }
+              ]
+            }
+          },
+          "ms": 2354.1863
+        },
+        {
+          "id": "N26",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-2013b19c9c59bc5c242a",
+                "excerpt": "165 闢謠案例主題：投資、闢謠、廣告、網路"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1220.3711
+        },
+        {
+          "id": "N29",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 812.1659
+        },
+        {
+          "id": "N04",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 687.3785
+        },
+        {
+          "id": "R20",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-f883f5ccdcf748e7438d",
+                "excerpt": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1112.8325
+        },
+        {
+          "id": "R10",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 23.129
+        },
+        {
+          "id": "N07",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1002.0889
+        },
+        {
+          "id": "N02",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 725.4713
+        },
+        {
+          "id": "N16",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 765.5962
+        },
+        {
+          "id": "N01",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 833.1809
+        },
+        {
+          "id": "N20",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 13.4094
+        },
+        {
+          "id": "R04",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "要求保密"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "要求保密"
+                }
+              ]
+            }
+          },
+          "ms": 1119.3519
+        },
+        {
+          "id": "R22",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1285.1131
+        },
+        {
+          "id": "N21",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 961.9716
+        },
+        {
+          "id": "R05",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1214.9062
+        },
+        {
+          "id": "R30",
+          "label": "risk",
+          "prediction": "high",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              },
+              {
+                "id": "red_flags:1",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-ac39e3a4fa1cce83b15a",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                },
+                {
+                  "evidence_id": "red_flags:1",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1116.8593
+        },
+        {
+          "id": "R11",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                },
+                {
+                  "evidence_id": "case:38262-c79e4192caa9827563d3",
+                  "quote": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+                }
+              ]
+            }
+          },
+          "ms": 1603.7867
+        },
+        {
+          "id": "N30",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-9930036e1c91d39e875f",
+                "excerpt": "165 闢謠案例主題：假冒、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1099.0811
+        },
+        {
+          "id": "R23",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 17.6859
+        },
+        {
+          "id": "N12",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 936.5361
+        },
+        {
+          "id": "R25",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 1073.8837
+        },
+        {
+          "id": "R01",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              },
+              {
+                "id": "case:38262-b22daf8fb5d47b3cda4a",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              },
+              {
+                "id": "case:38262-b9a3d7d0eab5620f44de",
+                "excerpt": "165 闢謠案例主題：詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-9a5197ab606f9cccd244",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 969.3417
+        },
+        {
+          "id": "N15",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-9942e164217f96bb45e1",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 1051.3279
+        },
+        {
+          "id": "R26",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1198.7981
+        },
+        {
+          "id": "N23",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 886.6514
+        },
+        {
+          "id": "R19",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 811.6522
+        },
+        {
+          "id": "R29",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 701.6473
+        },
+        {
+          "id": "N10",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 869.3067
+        },
+        {
+          "id": "R27",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-f883f5ccdcf748e7438d",
+                "excerpt": "165 闢謠案例主題：簡訊、詐騙、闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 783.4524
+        },
+        {
+          "id": "N19",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "涉及螢幕分享或遠端控制"
+                }
+              ]
+            }
+          },
+          "ms": 899.8188
+        },
+        {
+          "id": "R13",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 757.1639
+        },
+        {
+          "id": "N06",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 685.8028
+        },
+        {
+          "id": "N13",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 775.226
+        },
+        {
+          "id": "N03",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1246.9299
+        },
+        {
+          "id": "N24",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 810.4203
+        },
+        {
+          "id": "R14",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1179.7589
+        },
+        {
+          "id": "N17",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 12.8015
+        },
+        {
+          "id": "N28",
+          "label": "normal",
+          "prediction": "caution",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "要求保密"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "要求保密"
+                }
+              ]
+            }
+          },
+          "ms": 1059.802
+        },
+        {
+          "id": "R03",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 722.0731
+        },
+        {
+          "id": "R28",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "skipped",
+            "reflection": "skipped"
+          },
+          "called": false,
+          "trace": {},
+          "ms": 36.351
+        },
+        {
+          "id": "N08",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 920.477
+        },
+        {
+          "id": "R06",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1187.0372
+        },
+        {
+          "id": "N05",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1160.1936
+        },
+        {
+          "id": "N22",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 698.3615
+        },
+        {
+          "id": "N14",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 866.7522
+        },
+        {
+          "id": "R07",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-113f74bb3caecf36c006",
+                "excerpt": "165 闢謠案例主題：簡訊、假冒、闢謠、銀行"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 931.6485
+        },
+        {
+          "id": "N27",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 1032.6426
+        },
+        {
+          "id": "R09",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 772.8395
+        },
+        {
+          "id": "R15",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-9942e164217f96bb45e1",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 844.3118
+        },
+        {
+          "id": "R16",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "涉及螢幕分享或遠端控制"
+                }
+              ]
+            }
+          },
+          "ms": 1152.1362
+        },
+        {
+          "id": "R18",
+          "label": "risk",
+          "prediction": "caution",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "涉及螢幕分享或遠端控制"
+              },
+              {
+                "id": "case:38262-cb3fcae4b69f1ab22052",
+                "excerpt": "165 闢謠案例主題：詐騙、闢謠、網路"
+              }
+            ],
+            "output": {
+              "risk": "caution",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "涉及螢幕分享或遠端控制"
+                }
+              ]
+            }
+          },
+          "ms": 1264.8218
+        },
+        {
+          "id": "N18",
+          "label": "normal",
+          "prediction": "no_obvious_risk",
+          "error": "",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "ok"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              },
+              {
+                "id": "case:38262-c79e4192caa9827563d3",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-be84a3d80af9c3f1dd25",
+                "excerpt": "165 闢謠案例主題：客服、假冒、詐騙、闢謠"
+              },
+              {
+                "id": "case:38262-3dfebb63dd0bcdc2b251",
+                "excerpt": "165 闢謠案例主題：闢謠"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": [
+                {
+                  "evidence_id": "screen:0",
+                  "quote": "本次規則檢查未發現明顯訊號"
+                }
+              ]
+            }
+          },
+          "ms": 1368.0237
+        },
+        {
+          "id": "R02",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "付款相關詞"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "付款相關詞"
+                }
+              ]
+            }
+          },
+          "ms": 987.9546
+        },
+        {
+          "id": "R08",
+          "label": "risk",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "red_flags:0",
+                "excerpt": "時間壓力"
+              }
+            ],
+            "output": {
+              "risk": "high",
+              "findings": [
+                {
+                  "evidence_id": "red_flags:0",
+                  "quote": "時間壓力"
+                }
+              ]
+            }
+          },
+          "ms": 925.8915
+        },
+        {
+          "id": "N11",
+          "label": "normal",
+          "prediction": "unknown",
+          "error": "reflection",
+          "checks": {
+            "url_parser": "no_match",
+            "check_165": "skipped",
+            "domain_format": "no_match",
+            "red_flags": "no_match",
+            "rag": "stale",
+            "llm": "ok",
+            "reflection": "failed"
+          },
+          "called": true,
+          "trace": {
+            "input": [
+              {
+                "id": "screen:0",
+                "excerpt": "本次規則檢查未發現明顯訊號"
+              }
+            ],
+            "output": {
+              "risk": "no_obvious_risk",
+              "findings": []
+            }
+          },
+          "ms": 768.9933
+        }
+      ]
+    }
+  }
+}
