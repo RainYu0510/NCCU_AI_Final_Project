@@ -1,3 +1,6 @@
+## 情境挑戰 v2
+新版 24 題。執行 .venv/Scripts/python.exe preview.py 後開啟 http://127.0.0.1:5074/#learn 。可用 .venv/Scripts/python.exe -B -m tests.run_browser 隔離測試，需 Chrome 與 Node.js 可載入 playwright。詳見 docs/TRAINING.md。
+
 # 先別匯！大學生防詐學長
 政大 AI 課期末專案 — Codex 開發起始專案。
 

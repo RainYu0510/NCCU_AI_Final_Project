@@ -36,3 +36,4 @@ Phase 6 正式比較：實際 Prompt 位於 experiments/evaluate.py 及 app/prov
 Phase 6.5：保存本次 AI 協作對話與操作介面。新舊提示見 app/providers/configured.py 及 experiments/baseline_provider.py。逐題模型輸入輸出見 experiments/paired_models.json 的 trace；自編測資為 holdout.csv。請補本人對召回率下降的理解。
 
 Phase 7：Codex 協助撰寫繁中報告、整理圖說、彙整兩輪 Prompt 與實測輸出、製作可補填 HTML 與 PDF、檢查交件封裝。保留原始操作介面的 Prompt 與結果截圖，避開含金鑰的訊息。請作者自行核實與撰寫反思。
+Phase 8–13 使用 Codex 依「那就直接完整改版吧」協助 24 題教材、網站、測試、審查與簡報。原始對話截圖及作者心得待補。

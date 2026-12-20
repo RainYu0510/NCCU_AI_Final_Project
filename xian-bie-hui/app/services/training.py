@@ -75,8 +75,9 @@ def plan(db, sid, review=False, category=None):
 
 
 def read_progress(path,sid):
+    from .challenge import stats
     empty = dict(completed_rounds=0,mean_score=None,weaknesses=[],
-                 next_category=BANK[min(BANK)][0]["category"],has_unseen_scenario=True)
+                 next_category=BANK[min(BANK)][0]["category"],has_unseen_scenario=True,challenge=stats(None,sid))
     if not Path(path).is_file():
         return empty
     with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
@@ -88,6 +89,7 @@ def read_progress(path,sid):
         if not db.execute("SELECT 1 FROM sessions WHERE id=? AND last_seen_at>=?",(sid,cutoff)).fetchone():
             return empty
         progress = plan(db,sid)[1]
+        progress["challenge"] = stats(db,sid)
         active = db.execute("SELECT scenario_id FROM rounds WHERE session_id=? "
                             "AND status='active' AND scenario_version=?", (sid,VERSION)).fetchone()
         if active and active[0] in BANK:
@@ -95,13 +97,19 @@ def read_progress(path,sid):
         return progress
 
 
-def start(path, sid, review, category=None):
+def start(path, sid, review, category=None, level=None):
     with transaction(path,sid) as db:
         row = db.execute("SELECT * FROM rounds WHERE session_id=? AND status='active'",(sid,)).fetchone()
+        if row and row["scenario_version"]=="2" or not row and level is not None:
+            from .challenge import begin
+            return begin(db,sid,category,level,review,row)
         if row and (row["scenario_version"] != VERSION or row["scenario_id"] not in BANK):
             db.execute("DELETE FROM rounds WHERE id=? AND status='active' AND NOT EXISTS "
                        "(SELECT 1 FROM attempts WHERE round_id=rounds.id)", (row["id"],))
             row = None
+            if level is not None:
+                from .challenge import begin
+                return begin(db,sid,category,level,review,None)
         if row:
             rid,key = row["id"],row["scenario_id"]
         else:
@@ -118,6 +126,8 @@ def inspect_round(db,sid,rid,action,signals):
     row = db.execute("SELECT * FROM rounds WHERE id=? AND session_id=?",(rid,sid)).fetchone()
     if not row:
         raise Problem(404,"round_not_found","找不到這個回合。")
+    if row["scenario_version"] != VERSION:
+        conflict()
     if row["status"] == "completed":
         saved = db.execute("SELECT * FROM attempts WHERE round_id=?",(rid,)).fetchone()
         if saved["action_id"] != action or json.loads(saved["signal_ids_json"]) != signals:

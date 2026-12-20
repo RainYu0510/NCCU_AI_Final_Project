@@ -7,6 +7,7 @@ from app.services.training import Problem, read_progress, start, answer, invalid
 from app.providers.coach import explain
 from app.services.training import completed_category
 from app.services.practice import TOPICS, guide, question
+from app.services.challenge import investigate, finish
 
 
 def install_training(app):
@@ -32,11 +33,37 @@ def install_training(app):
     @app.post("/api/training/start")
     def begin():
         body = request.get_json(silent=True)
-        if (not isinstance(body,dict) or set(body)-{"review","category"}
+        if (not isinstance(body,dict) or set(body)-{"review","category","level"}
+                or type(body.get("level",0)) is not int or body.get("level",0) not in range(5)
                 or ("category" in body and (not isinstance(body["category"],str) or body["category"] not in TOPICS))
                 or not isinstance(body.get("review",False),bool)):
             invalid()
-        return start(path,session["sid"],body.get("review",False),body.get("category"))
+        return start(path,session["sid"],body.get("review",False),body.get("category"),body.get("level"))
+
+    @app.post("/api/training/clue")
+    @app.post("/api/training/finish")
+    def challenge():
+        b=request.get_json(silent=True)
+        clue=request.path.endswith("/clue")
+        keys={"round_id","source"} if clue else {"round_id","action","signals","verdict","reason"}
+        if not clue and isinstance(b,dict) and "scope" in b:
+            keys.add("scope")
+        if not isinstance(b,dict) or set(b)!=keys or not all(
+                isinstance(b[k],str) and len(b[k])<=300 and not re.search(r"[\ud800-\udfff]",b[k])
+                for k in keys-{"signals"}):
+            invalid()
+        rid=b["round_id"]
+        if not re.fullmatch("[a-f0-9]{48}",rid):
+            invalid()
+        sid=session["sid"]
+        if clue:
+            return investigate(path,sid,rid,b["source"])
+        ids=b["signals"]
+        if (not isinstance(ids,list) or len(ids)>4 or not all(isinstance(i,str) for i in ids)
+                or len(set(ids))!=len(ids)):
+            invalid()
+        with gates[hash(rid)%len(gates)]:
+            return finish(app,path,sid,rid,b)
 
     @app.post("/api/training/answer")
     def submit():

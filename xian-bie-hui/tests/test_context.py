@@ -23,4 +23,4 @@ class ContextTests(unittest.TestCase):
         self.assertNotIn("某人",str(evidence))
         self.assertTrue(evidence)
         with self.assertRaises(ValueError):
-            reflect(dict(risk="no_obvious_risk",findings=[]), evidence)
+            reflect(dict(risk="no_obvious_risk",topic="other",reasons=[]), "某人要求寄出證件")

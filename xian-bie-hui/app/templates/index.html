@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/static/editions.css">
 <script src="/static/editions.js" defer></script>
 {% endif %}
+<script src="/static/challenge.js" defer></script>
 <script src="/static/app.js" defer></script>
 </head>
 <body{% if skin != "original" %} data-skin="{{ skin }}"{% endif %}>
@@ -51,10 +52,10 @@
 <section id="progress" class="panel" hidden></section>
 <div id="notice" role="status" tabindex="-1"></div>
 <section id="results" class="panel" hidden></section>
-<p id="privacy"><svg><use href="#lock"/></svg>請先遮蔽個資與帳密。{% if config.OPENAI_API_KEY %}AI 模式 · 僅傳送摘要給 OpenAI，可能產生 API 費用。{% else %}本機模式 · AI 未啟用{% endif %}</p>
+<p id="privacy"><svg><use href="#lock"/></svg>請先刪除姓名、地址與帳密。{% if config.OPENAI_API_KEY %}AI 模式 · 電話、帳號、網址等會先在本機遮蔽，再把遮蔽後全文送給 OpenAI，可能產生 API 費用。{% else %}本機模式 · AI 未啟用{% endif %}</p>
 <details><summary>資料來源與 AI 使用說明</summary>
 <p>查證使用警政署 165 公開網域清單與闢謠案例。資料可能過期，查無紀錄不代表安全。練習進度保存在匿名工作階段，30 天未活動後於下次訓練寫入時清理。</p>
-<p>啟用 OpenAI 時，只傳送工具摘要、案例主題或練習分類與候選回饋。模型離線時無法判定查證風險，練習仍可使用固定解說。</p></details>
+<p>查證時，本機先把電話、帳號、身分證號、通訊帳號、電子郵件、驗證碼與網址換成標記；啟用 OpenAI 時只送出遮蔽後的訊息全文、本機規則結果與案例主題。姓名與地址無法自動辨識，請自行刪除。本機規則找到的危險行為一定會保留，AI 失敗或判斷較低時也不會被移除。練習只傳送分類與候選回饋，模型離線時使用固定解說。</p></details>
 <noscript>請開啟 JavaScript 使用查證和練習功能。</noscript>
 </main></body></html>
 

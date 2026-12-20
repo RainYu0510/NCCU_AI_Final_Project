@@ -52,3 +52,4 @@ browser (HTML/CSS/JS)
 
 ## Phase 4.5
 本機關鍵詞判斷單一主題，歧義時不推。題目反問依原題及錯誤類型選擇。理由只在本機比對概念，模型僅從固定代碼選擇引導問題，禁用自由輸出。無新增資料表。
+新版由 challenge.js 呼叫 training 路由，challenge.py 依 cases.py 固定情境產生分支與評分。詳見 API_SPEC.md 和 TRAINING.md。

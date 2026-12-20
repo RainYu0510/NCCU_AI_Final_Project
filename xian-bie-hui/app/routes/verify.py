@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from threading import Lock
 from flask import request, session, render_template, jsonify
-from app.services.verify import verify, actions
+from app.services.verify import verify
 from app.services.practice import topic
 from app.services.warnings import notice
 
@@ -18,6 +18,10 @@ def install(app):
     def knowledge():
         from app.rag.retrieval import Knowledge
         return app.config.get("KNOWLEDGE") or Knowledge()
+
+    if app.config.get("OPENAI_API_KEY") and not app.testing:
+        # Load the local index early; otherwise the first query spends the AI time budget on it.
+        pool.submit(knowledge)
 
     @lru_cache(maxsize=1)
     def provider():
@@ -111,10 +115,11 @@ def install(app):
             return jsonify(result)
         except TimeoutError:
             job.cancel()
-            return jsonify(local_notice=notice(body["text"],[]),training_category=None,risk="unknown", status="degraded", evidence=[], findings=[],
-                           checks=[dict(name="llm",status="unavailable")],
-                           limitations=["查證逾時，無法判定。"], actions=actions("unknown", payment),
-                           data=dict(domain_list_as_of=None,cases_as_of=None))
+            result = verify(body["text"], payment, None, None)
+            result["limitations"] = ["查證逾時，僅保留本機規則結果。"]
+            result["local_notice"] = notice(body["text"],result["evidence"])
+            result["training_category"] = topic(body["text"])
+            return jsonify(result)
         except Exception:
             return error(500, "internal_error", "查證暫時無法完成。")
 

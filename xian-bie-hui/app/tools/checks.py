@@ -5,7 +5,9 @@ from urllib.parse import urlsplit
 
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 URL = re.compile(r"https?://[^\s<>\"'，：！？、；（）]+", re.I)
-RULES = {"urgency": r"立即|限時|馬上|最後機會", "payment": r"匯款|轉帳|訂金|保證金",
+# Bare domains such as post-tw.top/abc are checked too, by prefixing a scheme. Never fetched.
+BARE = re.compile(r"(?<![A-Za-z0-9@.\-/])(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?![A-Za-z0-9@\-])(?:[:/][A-Za-z0-9._~:/?#@!$&*+=%-]*)?", re.I)
+RULES = {"urgency": r"立即|限時|馬上|立刻|最後機會", "payment": r"匯款|(?<!薪)轉帳|訂金|定金|保證金|押金|先儲值|先繳費|先付款",
          "secret": r"驗證碼|密碼|OTP", "isolation": r"不要告訴|保密",
          "screen": r"螢幕分享|分享螢幕|共享螢幕|螢幕共享|遠端控制"}
 
@@ -22,7 +24,9 @@ def normalize(host):
 
 def check(text, domains):
     hosts, flags = [], set()
-    for raw in URL.findall(re.sub(r"(?i),(?=https?://)", " ", text)):
+    spaced = re.sub(r"(?i),(?=https?://)", " ", text)
+    bare = ["http://" + b for b in BARE.findall(URL.sub(" ", spaced))]
+    for raw in URL.findall(spaced) + bare:
         try:
             url = urlsplit(raw.rstrip(".,;!)。"))
             if not url.hostname or "\\" in url.netloc:

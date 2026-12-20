@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const names = {rent:"租屋",job:"打工",tickets:"購票",support:"客服"};
 const views = {
   verify:["可疑訊息，","先別匯！","貼上訊息或網址，學長陪你找出可疑線索。"],
-  learn:["情境挑戰，","換你判斷！","四個校園主題，共八題虛構練習。"],
+  learn:["情境挑戰，","換你判斷！","四個校園主題，24 題虛構案例。先選查證來源，再決定下一步。"],
   progress:["看看你的","學習進度","依作答結果，找出值得再練習的主題。"]
 };
 const learn=$("#learn"), results=$("#results"), notice=$("#notice"), msg=$("#message");
@@ -66,7 +66,7 @@ function navigate(){
   notice.textContent="";results.hidden=page!=="verify"||!results.childElementCount;
   window.scrollTo(0,0);
   if(page==="learn"){
-    if(desired){const k=desired;desired=null;menu();start(k);}
+    if(desired){const k=desired;desired=null;difficulty=0;menu();start(k);}
     else if(!learn.childElementCount)menu();
   }
   if(page==="progress")progress();
@@ -96,38 +96,43 @@ $("#check").onsubmit=e=>{
   request("verify",{text:msg.value,payment_status:$("input[name=payment]:checked").value},showCheck);
 };
 function showCheck(r){
-  const verdict=({high:"高風險",caution:"提高警覺",unknown:"無法判定",no_obvious_risk:"未發現明顯風險"})[r.risk];
-  const local=r.local_notice;
-  title(results,local?.title||verdict).className=local?"caution":r.risk;
-  if(local){
-    el(results,"p","本機規則提醒 · "+local.detail);
-    el(results,"h3","AI 查證結果："+verdict);
-  }
-  const signals=r.evidence.filter(e=>["red_flags","domain_format","176455"].includes(e.source_id));
-  if(r.risk==="unknown" && signals.length){
-    el(results,"h3","仍有需要查證的線索","caution");
-    el(results,"p",[...new Set(signals.map(e=>e.excerpt))].join("、"));
-  }
-  if(r.risk==="no_obvious_risk")el(results,"p","規則可能漏掉可疑要求。付款或提供資料前，請先獨立查證。","caution");
-  el(results,"p",r.limitations.join(" "),"note");
-  el(results,"h3","現在可以怎麼做？");
+  const v=r.verdict;
+  title(results,"綜合判斷："+v.title).className=r.risk;
+  el(results,"p",v.hint,"verdict "+r.risk);
+  el(results,"p",v.summary);
+  const ai=el(results,"p",null,"ai-line");
+  el(ai,"strong",r.ai.used?"AI 有參與":"AI 未參與");
+  ai.append("　"+r.ai.note);
+  el(results,"h3","判斷原因");
+  if(r.reasons.length){
+    const list=el(results,"ol",null,"reasons");
+    for(const x of r.reasons){
+      const li=el(list,"li",null,x.level);
+      el(li,"span",x.source==="ai"?"AI 解讀":"本機規則","tag");
+      if(x.label)el(li,"strong",x.label);
+      if(x.quote)el(li,"q",x.quote);
+      if(x.explanation)el(li,"span",x.explanation,"why");
+    }
+  }else el(results,"p",r.risk==="unknown"?"沒有找到可引用的可疑內容，但這不代表安全。":"沒有找到要求你付款、交出資料或操作帳戶的內容。");
+  if(r.local_notice&&!r.reasons.some(x=>x.source==="local"))el(results,"p",r.local_notice.title+" · "+r.local_notice.detail,"caution");
+  el(results,"h3","建議怎麼做");
   const list=el(results,"ol");r.actions.forEach(a=>el(list,"li",a.text));
-  el(results,"h3","查證線索");
+  if(r.risk==="no_obvious_risk")el(results,"p","規則與 AI 都可能漏判。付款或提供資料前，仍請自行查證。","caution");
+  el(results,"p",r.limitations.join(" "),"note");
+  const d=el(results,"details");el(d,"summary","查看查證來源與過程");
   const seen=new Set();
   for(const e of r.evidence){
-    const text=e.excerpt+(e.source_date?" · "+e.source_date:"");
+    const text=(e.kind==="case"?"歷史闢謠案例 · ":"")+e.excerpt+(e.source_date?" · "+e.source_date:"");
     if(seen.has(text))continue;
     seen.add(text);
-    const p=el(results,"p",text+" ");
+    const p=el(d,"p",text+" ");
     if(["https://data.gov.tw/dataset/38262","https://data.gov.tw/dataset/176455"].includes(e.source_page)){
       const a=el(p,"a","官方資料 ↗");a.href=e.source_page;a.target="_blank";a.rel="noopener noreferrer";
     }
   }
-  if(!seen.size)el(results,"p","沒有足夠的可引用線索。");
-  el(results,"p","網域清單 "+(r.data.domain_list_as_of?.slice(0,7)||"未知")+" ｜ 案例 "+(r.data.cases_as_of||"未知"));
-  const labels={url_parser:"網址解析",check_165:"165 網域比對",domain_format:"網域格式",red_flags:"風險訊號",rag:"相似案例",llm:"AI 分析",reflection:"證據驗證"};
+  el(d,"p","網域清單 "+(r.data.domain_list_as_of?.slice(0,7)||"未知")+" ｜ 案例 "+(r.data.cases_as_of||"未知"));
+  const labels={url_parser:"網址解析",check_165:"165 網域比對",domain_format:"網域格式",red_flags:"風險訊號",rag:"相似案例",llm:"AI 分析",reflection:"引用核對"};
   const states={ok:"完成",match:"有結果",no_match:"未命中",stale:"資料過舊或日期不明",failed:"失敗",skipped:"略過",unavailable:"暫時無法使用"};
-  const d=el(results,"details");el(d,"summary","查看查證過程");
   r.checks.forEach(c=>el(d,"p",labels[c.name]+"　"+states[c.status]));
   const k=r.training_category;
   button(el(results,"div",null,"group"),k?"試試"+names[k]+"練習 →":"前往防詐練習 →",()=>{
@@ -136,16 +141,19 @@ function showCheck(r){
 }
 function menu(){
   title(learn,"今天想練什麼？");
-  el(learn,"p","選擇主題，或從較常失分的類別練起。如有未完成的題目，會先接續上次進度。");
-  const g=el(learn,"div",null,"group");
+  el(learn,"p","有未完成的題目時，會先接續上次進度。");
+  difficultyPicker();
+  const g=el(learn,"div",null,"group subjects");
   for(const k in names)button(g,names[k]+"練習",()=>start(k));
-  button(g,"學長推薦一題 →",()=>start(),true);
+  button(g,"學長推薦一題",()=>start(),true);
 }
 let category;
 function start(k=null,review=false){
   category=k;
-  request("training/start",k?{category:k,review}:{review},q=>{
-    round=q;const s=q.scenario;
+  request("training/start",{category:k||undefined,review,level:difficulty},q=>{
+    round=q;
+    if(!q.scenario)return investigation(q);
+    const s=q.scenario;
     title(learn,names[s.category]+"練習");
     if(k&&s.category!==k)el(learn,"p","先完成上次的題目，再選擇新主題。","note");
     el(learn,"h3",s.text);
@@ -167,7 +175,7 @@ function start(k=null,review=false){
 }
 function completed(){
   const k=category;
-  title(learn,(k?names[k]:"全部")+"題目已完成");
+  title(learn,(k?names[k]:"各主題")+"（"+levelName(difficulty)+"）已完成");
   el(learn,"p","可以複習歷史得分最低的題目。");
   const g=el(learn,"div",null,"group");
   button(g,"開始複習",()=>start(k,true),true);button(g,"其他主題",menu);
@@ -181,8 +189,11 @@ function answer(a){
   }
   el(learn,"h3",a.feedback.mode==="ai"?"AI 教練重點":"練習解說（固定教材）");
   el(learn,"p",a.feedback.text,"note");
-  const f=el(learn,"form");el(f,"h3","再想一步（選填，不計分）");
-  el(f,"label",a.question).htmlFor="reason";
+  reflection(a,a.question,"再想一步");
+}
+function reflection(a,prompt,heading){
+  const f=el(learn,"form");el(f,"h3",heading+"（選填，不計分）");
+  el(f,"label",prompt).htmlFor="reason";
   const t=el(f,"textarea");t.id="reason";t.autocomplete="off";t.spellcheck=false;t.maxLength=300;t.required=true;t.placeholder="用自己的話說明，請勿提供個資（限 300 字）";
   const g=el(f,"div",null,"group");el(g,"button","看看教練怎麼說").type="submit";
   const area=el(learn,"div");area.setAttribute("aria-live","polite");
@@ -192,7 +203,7 @@ function answer(a){
       el(area,"p",r.text);el(area,"p",r.question,"note");area.scrollIntoView({block:"nearest"});
     });
   };
-  const next=el(learn,"div",null,"group");button(next,"推薦下一題 →",()=>start(),true);button(next,"選擇主題",menu);
+  const next=el(learn,"div",null,"group");button(next,"推薦下一題 →",()=>{difficulty=0;start()},true);button(next,"選擇主題",menu);
 }
 function progress(){
   const box=$("#progress");title(box,"學習紀錄");
@@ -200,18 +211,13 @@ function progress(){
   request("training/progress",null,p=>{
     title(box,"已完成 "+p.completed_rounds+" 回合");
     el(box,"p",p.mean_score==null?"完成第一題後，這裡會顯示你的平均分數與各主題表現。":"平均 "+p.mean_score+" 分 · 未滿分的回合列入加強練習。");
+    showSkills(box,p);
     for(const k in names){
       const w=p.weaknesses.find(x=>x.category===k);
       const row=el(box,"div",null,"row stat");el(row,"strong",names[k]);
       el(row,"span",w?"未滿分 "+w.incorrect_count+" / "+w.total_attempts+" 回合":"尚未練習");
       button(row,"練習"+names[k],()=>{desired=k;learn.replaceChildren();location.hash="learn"});
     }
-    if(p.next_category)el(box,"p","下一題主題："+names[p.next_category],"note");
   });
 }
 navigate();
-
-
-
-
-

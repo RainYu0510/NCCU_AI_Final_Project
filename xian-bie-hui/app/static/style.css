@@ -75,3 +75,48 @@ h1{font-size:clamp(26px,7vw,35px);letter-spacing:-1px}mark{display:table}
 #results details{text-align:left;margin-top:14px}
 @media(max-width:590px){#intro{text-wrap:balance}#payments label{min-height:35px}}
 
+
+/* Casebook */
+#learn .folio,#learn .prose label,#learn legend{font-weight:800;color:var(--blue)}
+#learn .story{font-size:clamp(21px,2.6vw,32px);line-height:1.6;max-width:34em;margin:18px 0}
+.levels,.paths,.answers,.skills{display:grid;gap:12px;margin:12px 0 22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.levels,.skills{grid-template-columns:repeat(5,minmax(0,1fr))}
+.levels label,.skills>div{border-top:3px solid var(--line);padding:12px 2px}
+.levels label:has(:checked){border-color:var(--blue);color:var(--blue);font-weight:bold}
+.levels input{margin-right:7px}
+.paths button{padding:23px 14px;text-align:left;font-size:18px}
+.answers .choice{margin:0;min-height:52px}
+.skills b,.skills span,.skills progress,.prose small{display:block}
+.skills b{font:700 25px/1.7 Georgia,serif}
+.skills progress{width:100%;height:10px;accent-color:var(--blue)}
+.skills>div{min-width:0}
+#learn .hint,.prose small,#progress .hint{color:var(--muted);font-size:15px}
+.prose textarea{height:96px;margin:12px 0 0}
+.prose small{margin:6px 0 18px}
+#learn .primary{margin-bottom:12px}
+#learn button[hidden]{display:none!important}
+#learn .note p{margin:6px 0}
+@media(max-width:800px){
+.levels,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.levels label:first-child{grid-column:1/-1}
+.levels{gap:2px 12px}
+.paths,.answers{grid-template-columns:1fr;gap:8px}
+.paths button{padding:14px}
+#learn .story{font-size:20px}
+}
+#learn .subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#learn .subjects .primary{grid-column:1/-1}
+#learn .folio{text-wrap:balance}
+@media(max-width:800px){
+#learn .subjects{grid-template-columns:1fr 1fr}
+.skills>div:last-child{grid-column:1/-1}
+}
+
+/* Verify 2.0 result */
+.verdict{font-weight:800;font-size:18px;margin:0 0 8px}
+.ai-line{background:#f3f5f9;border-radius:10px;padding:10px 14px}
+.reasons{padding-left:22px}.reasons li{margin:10px 0;line-height:1.6}
+.reasons .tag{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:8px;color:#516783}
+.reasons strong{margin-right:6px}
+.reasons q{display:block;margin:4px 0;color:#333;background:#fff7e8;border-left:3px solid #ac4211;padding:4px 10px;quotes:"「" "」";overflow-wrap:anywhere}
+.reasons .why{display:block;color:#3c4a5e}

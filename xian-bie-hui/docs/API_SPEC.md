@@ -73,3 +73,15 @@ answer 增加 question（固定反問字串）。POST /api/training/reflect 僅�
 progress.next_category 優先顯示進行中回合，has_unseen_scenario 仍看全庫。反問同 session 只允許單次進行，教練每程序同時最多兩個呼叫，超過時 fallback。理由不寫入資料庫、日誌、模型請求或回應。
 
 verify 額外回傳 local_notice，為 null 或含 title、detail 的本機提醒。risk 仍為通過驗證的模型結果，兩者分開呈現。
+
+## 情境挑戰 v2
+training/start 加 level 整數 0（自動）或 1–4，省略相容舊版。既有回合優先。新版回傳 round_id、category、level、text 與 source 選項。POST /api/training/clue 送 round_id、source，選定不可改，回傳 chosen、clue、signal、verdict、action，三級以上加 scope。重開可續作。
+POST /api/training/finish 送 round_id、action、signals（不重複 ID 陣列，最多四個）、verdict、reason（4–300 字，專家至少 12 字），三級以上加 scope。取得 points、score、正解、漏選與多選、教練追問。相同答案回原結果，變更回 409。reflect 供選填追問。progress.challenge 包含 count、unique、skills、target、next_level、category、active。沿用同源及 CSRF。
+
+## 查證引擎 2.0（2026-12-20）
+/api/verify 回應保留原欄位，新增：
+- verdict：`title`（高風險／提高警覺／未發現明顯風險／無法判定）、`hint`（一句行動提示）、`summary`（本機規則與 AI 各自的結論）。
+- reasons[]：`source`（local／ai）、`level`、`label`（本機規則名稱，AI 為空）、`quote`（遮蔽後原文的逐字片段，工具類理由可為空）、`explanation`（AI 說明，本機為空）。
+- ai：`used`（AI 結論是否被採用）、`status`（ok／unknown／failed／unavailable／skipped）、`note`（給使用者的說明）。
+- masked[]：本機換成標記的個資種類，例如 電話、帳號、通訊帳號、遮蔽網址。
+findings 改為 `id, summary, quote, source, evidence_ids[]`（evidence_ids 可為空）。risk 為本機規則下限與通過引用核對的 AI 結論取高者；AI 失敗、棄答或判斷較低時保留本機結果。local_notice 保留，前端僅在沒有本機理由時顯示。
