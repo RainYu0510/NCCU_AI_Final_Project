@@ -74,3 +74,6 @@ Phase 6.5：更新 app/services/context.py、verify.py、providers/configured.py
 
 
 Phase 7：submission/layout.html、index.html、project.pdf、assets、prompts.md、source.zip、materials.zip。Chrome 驗證 390px 寬度、單檔 HTML 下載與列印，Poppler 驗證六頁及測試連結位置。未發布或代錄影片。
+
+## 工作區整理
+保留 24 題情境挑戰與查證程式，整合 README、Tunnel 展示入口與 submission/tools。舊版預覽存放於 docs/archive。簡報為早期版本，尚需更新情境挑戰成果。

@@ -2,7 +2,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED
 from ast import parse,literal_eval
 import json,re,csv,ast
-base=Path(__file__).resolve().parents[1]
+base=Path(__file__).resolve().parents[2]
 dest=base/'submission'
 data=json.loads((base/'experiments/paired_models.json').read_text(encoding='utf8'))
 lines=['# 兩輪查證實驗｜Prompt 與模型輸出','以下為程式記錄的資料，原始操作介面截圖另需補充。']
@@ -26,7 +26,7 @@ for name in ("llm","full"):
                 trace["input"]=cases[r["id"]]
             lines.extend(["### "+r["id"],"~~~json",json.dumps(trace,ensure_ascii=False,indent=2),"~~~"])
 (dest/'prompts.md').write_text('\n'.join(lines),encoding='utf8')
-files=['README.md','requirements.txt','live.py','preview.py','start-live.cmd','.env.example','.gitignore','data/README.md']
+files=['README.md','requirements.txt','live.py','tunnel.py','preview.py','start-live.cmd','.env.example','.gitignore','data/README.md']
 for folder,ext in [('app',{'.py','.json','.html','.css','.js','.svg'}),('tests',{'.py','.cjs'}),('experiments',{'.json','.html','.py','.csv','.md'}),('docs',{'.sql','.md','.json'})]:
     for p in (base/folder).rglob('*'):
         if p.suffix in ext and not set(p.parts)&{'private','__pycache__'}:
@@ -58,3 +58,4 @@ with ZipFile(dest/"submission-kit.zip","w",ZIP_DEFLATED) as z:
 with ZipFile(dest/"submission-kit.zip") as z:
     assert z.testzip() is None
     print(z.namelist())
+

@@ -27,7 +27,7 @@ article:nth-of-type(6) td,article:nth-of-type(6) th{padding:6px 5px}
 </style></head><body>
 <aside><details open><summary><b>交件前編輯</b>　此區不會列印</summary>
 <p>填好後可匯出 PDF 或下載含圖片的單檔網頁。補填內容只留在目前頁面，未填齊可先存草稿。公開連結請先以未登入視窗試開。</p>
-<label>三分鐘內的 YouTube 影片<input type="url" id="yt" placeholder="https://youtu.be/…"></label>
+<label>三分鐘內的 YouTube 影片<input type="url" id="yt" value="https://www.youtube.com/watch?v=QOxilO64qUI" placeholder="https://youtu.be/…"></label>
 <label>實作網站或公開程式與成果資料夾<input type="url" id="site" placeholder="https://…"></label>
 <label>原始 Prompt 與生成結果截圖資料夾<input type="url" id="proof" placeholder="https://…"></label>
 <label>本人理解與反思（請以自己的話寫，建議 100 字內）<textarea id="mine" maxlength="120" rows="2" placeholder="舉一個你改過的地方，解釋原因、結果與限制。"></textarea></label>
@@ -37,7 +37,7 @@ article:nth-of-type(6) td,article:nth-of-type(6) th{padding:6px 5px}
 <h1>先別匯<span class="r">！</span></h1>
 <div class="flex"><strong>余萬崧　｜　大同大學資訊工程學系</strong><span>網頁應用 · 非 Colab</span></div>
 <p class="lead">面試前被要求先付保證金，該怎麼辦？<br>從一則可疑訊息出發，練習看懂風險、查核來源，再決定下一步。</p>
-<div class="links"><span id="video">YouTube 影片 · 待補連結</span><span id="work">專案實作 · 待補連結</span></div>
+<div class="links"><a id="video" href="https://www.youtube.com/watch?v=QOxilO64qUI" target="_blank" rel="noopener noreferrer">YouTube 專案介紹影片 ↗</a><span id="work">專案實作 · 待補連結</span></div>
 <figure><img src="home1280.png" alt="校刊風查證首頁"><figcaption>圖 01　查證首頁。可輸入文字或網址、選擇付款狀態，也能從虛構範例開始。圖中使用離線預覽。</figcaption></figure>
 <p>本專案將警政署資料、規則檢查與生成式 AI 結合，提供訊息查證與四類情境訓練。使用者可以追溯判斷依據，也能練習遇到類似情境時如何應對。</p>
 <footer>先別匯！　／　專案介紹<span>01　／　06</span></footer></article>
@@ -135,5 +135,6 @@ function save(download){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'}));a.download='先別匯-余萬崧.html';a.click();
 }
 </script></body></html>
+
 
 

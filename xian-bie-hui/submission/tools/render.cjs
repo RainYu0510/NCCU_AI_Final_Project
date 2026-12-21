@@ -8,6 +8,9 @@ try {
  await item.locator('summary').click();
  await item.screenshot({path:"submission/assets/trace.png"});
  if(process.argv[2]==="trace")return;
+ const fs=require('node:fs');
+ const html=fs.readFileSync('submission/tools/layout.html','utf8').replace(/src="([\w-]+\.png)"/g,(_,name)=>'src="data:image/png;base64,'+fs.readFileSync('submission/assets/'+name).toString('base64')+'"');
+ fs.writeFileSync('submission/index.html',html);
  await p.goto(pathToFileURL('submission/index.html').href);
  await p.emulateMedia({media:'print'});
  await p.evaluate(()=>document.fonts.ready);
@@ -15,3 +18,4 @@ try {
  await p.pdf({path:'submission/project.pdf',printBackground:true,preferCSSPageSize:true});
 }finally{await b.close()}
 })();
+

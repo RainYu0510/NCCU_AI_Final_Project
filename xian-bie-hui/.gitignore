@@ -13,3 +13,33 @@ data/index/
 experiments/private/
 *.log
 .DS_Store
+
+# Local credentials and tunnel configuration
+.envrc
+.cloudflared/
+*.pem
+*.key
+*.p12
+*.pfx
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Editor settings and local tooling
+.vscode/
+.idea/
+.codex/
+node_modules/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+Thumbs.db
+
+# Coursework exports, screenshots and archived previews
+/submission/*
+!/submission/tools/
+!/submission/README.md
+!/submission/assets/
+/docs/archive/
+
