@@ -1,37 +1,127 @@
 # 先別匯！大學生防詐學長
 
-余萬崧 · 大同大學資訊工程學系 · 生成式 AI 期末專案
+余萬崧　｜　大同大學資訊工程學系　｜　生成式 AI 期末專案
 
-[專案簡報 PDF](anti-fraud-slides/output/pdf/first-check.pdf)　｜　[YouTube 操作示範](https://www.youtube.com/watch?v=QOxilO64qUI)　｜　[程式與安裝說明](xian-bie-hui/README.md)
+**[專案簡報 PDF](anti-fraud-slides/output/pdf/first-check.pdf)　·　[YouTube 操作示範](https://www.youtube.com/watch?v=QOxilO64qUI)　·　[程式與安裝說明](xian-bie-hui/README.md)**
 
-「兼職面試前，對方要求先繳保證金。」當模型回覆「無法判定」，學生仍然得決定要不要付款。先別匯把具體警訊和建議放在查證結果裡，再用 24 題情境挑戰，讓使用者練習辨認可疑要求、查找來源與選擇下一步。
+> 「兼職面試前，對方要求先繳保證金。」如果 AI 只回答「無法判定」，學生還是不知道該不該付錢。
 
-## 從一次誤判看設計調整
+## 專案目的
 
-| 初版 | 加入求職收費警示後 |
+先別匯想幫大學生在租屋、求職、購票與客服對話中，學會做兩件事。
+
+- **當下能做決定。** 貼上訊息並選擇付款狀態，查看哪一句值得警覺、判斷依據來自哪裡，以及接下來能採取什麼行動。
+- **下次能自己查證。** 用 24 題分級情境練習挑選查證來源、辨認警訊與決定下一步。系統根據作答紀錄推薦練習，讓使用者回頭處理容易漏掉的線索。
+
+這次改版的關鍵是讓具體警訊能直接影響風險分級。在同一批 14 則自編可疑訊息中，舊版沒有一則發出警示，新版有 13 則判為高風險、1 則提醒提高警覺。**單用本機規則也得到相同結果**，因此需要分開看規則與 AI 的貢獻。
+
+[操作示範](#操作示範) · [改版效果](#改版效果) · [專案架構](#專案架構) · [技術與分工](#技術與分工) · [限制與反思](#限制與反思) · [執行與驗證](#執行與驗證)
+
+## 操作示範
+
+### ① 查一則訊息
+
+以面試前收取保證金為例。使用者可以保留對話原文，另選「還沒付款」、「已經付款」或「不確定」，讓系統依當下情況給出建議。
+
+![電腦版查證表單，左側輸入兼職邀約，右側選擇付款狀態](xian-bie-hui/submission/assets/desktop-check.png)
+
+### ② 看懂判斷依據
+
+畫面標出「上工前要求先繳費」，引用觸發警示的原句，並建議先暫停付款。這張截圖來自離線版，**AI 未參與這次判斷**。
+
+![電腦版查證結果，顯示高風險、命中的本機規則、訊息原句與行動建議](xian-bie-hui/submission/assets/desktop-result.png)
+
+### ③ 換一個情境，自己做判斷
+
+四類情境各六題。入門題提供提示，進階題要求辨認證據不足的情況，推理題要評估線索的效力，專家題則先寫下理由。選擇不同查證來源，可能取得不同線索。
+
+| 練習環節 | 系統如何回饋 |
 | --- | --- |
-| <img src="xian-bie-hui/submission/assets/before.png" width="280" alt="初版只顯示無法判定及付款相關詞"> | <img src="xian-bie-hui/submission/assets/live-job.png" width="280" alt="調整後顯示求職收費警示和模型判斷"> |
+| 作答 | 從來源、風險辨識、判讀、行動與理由五個面向計分，滿分 100 分 |
+| 追問 | AI 教練從預先審核的問題中選出追問，分數由程式按題庫規則計算 |
+| 推薦 | 最近三次平均達 85 分升級，低於 60 分降級。自動模式優先選未見題，並參考難度與各類失分 |
 
-初版在 14 則自編可疑訊息中，有 8 則無法判定，6 則未發現明顯風險。調整後，本機規則及搭配 AI 的版本都將其中 13 則列為高風險、1 則列為提高警覺。這組結果反映了規則調整的效果，不能單獨歸功於 AI，也無法推算真實詐騙偵測率。
+[24 題題庫](xian-bie-hui/app/services/cases.py) · [計分與推薦程式](xian-bie-hui/app/services/challenge.py) · [訓練設計](xian-bie-hui/docs/TRAINING.md)
 
-[初版測試](xian-bie-hui/experiments/check14-live.md) · [新版測試與 10 則對照題](xian-bie-hui/experiments/check14-v2.md) · [兩輪模型比較](xian-bie-hui/experiments/README.md)
+## 改版效果
 
-## 課程審閱導覽
+### 為什麼要重做查證流程？
 
-| 想了解的內容 | 對應資料 |
-| --- | --- |
-| 如何比對政府資料與相似案例 | [資料來源](xian-bie-hui/docs/DATA_SOURCES.md) · [MiniLM 與 FAISS 檢索](xian-bie-hui/app/rag/retrieval.py) |
-| GPT-4o-mini 如何參與查證 | [模型指令](xian-bie-hui/app/providers/configured.py) · [查證流程](xian-bie-hui/app/services/verify.py) |
-| 情境題如何評分與推薦 | [題庫](xian-bie-hui/app/services/cases.py) · [挑戰流程](xian-bie-hui/app/services/challenge.py) · [自動化測試](xian-bie-hui/tests) |
-| 生成式 AI 協作 | [AI 使用說明](xian-bie-hui/docs/AI_USAGE.md) · [實驗 Prompt 與輸出](xian-bie-hui/submission/prompts.md) · [實作截圖](xian-bie-hui/submission/assets) |
+早期實驗曾出現一個矛盾。調整模型提示與引用要求後，在同一批 60 題中，答對題數從 6 題增加到 26 題，但 30 題風險訊息中，正確辨認的題數反而從 4 題降到 1 題。本機規則已命中其中 27 題，警訊卻沒有充分反映在最終判斷中。
 
-## 本機試用
+因此，查證引擎 2.0 把具體行為和原句一起呈現，讓本機警訊能獨立發揮作用。AI 另行閱讀遮罩後的訊息，提出判斷和引用，再由程式檢查引用是否存在。
 
-先依 [建置說明](xian-bie-hui/data/README.md) 安裝套件並建立索引。Windows 使用者可在儲存庫根目錄執行以下指令。
+### 查證引擎 2.0 實測
+
+| 測試情境 | 舊版 | 2.0 本機規則 | 2.0 本機規則＋AI |
+| --- | --- | --- | --- |
+| 14 則可疑訊息 | 8 則無法判定、6 則未發現明顯風險 | 13 則高風險、1 則提高警覺 | 13 則高風險、1 則提高警覺 |
+| 10 則正常訊息與防詐宣導 | 未測 | 10 則無法判定 | 9 則未發現明顯風險、1 則無法判定 |
+| 3 組肯定與否定句 | 兩者都只命中付款詞 | 肯定句皆高風險，否定句皆未警示 | 同樣區分兩者，否定句皆判為未發現明顯風險 |
+
+**AI 在哪裡有幫助？** 在這組對照題裡，AI 讓 9 則原本無法判定的正常訊息得到更明確的回覆。但另外補測的 3 則正常訊息中，AI 也把「社團費轉帳給總務」誤判為需要提高警覺。
+
+早期 60 題與這次驗收使用不同題庫，不能直接比較正確率。這些自編測試能檢查特定問題是否改善，無法估計真實詐騙偵測率。
+
+[早期兩輪模型比較](xian-bie-hui/experiments/README.md) · [舊版逐題紀錄](xian-bie-hui/experiments/check14-live.md) · [2.0 測試與反例](xian-bie-hui/experiments/check14-v2.md)
+
+## 專案架構
+
+```mermaid
+flowchart TD
+    A["瀏覽器 · 訊息查證與情境挑戰"] --> B["Flask API"]
+    B --> C["訊息查證"]
+    C --> D["本機行為規則與網域比對"]
+    C --> E["MiniLM 與 FAISS 檢索相似案例"]
+    C --> F["個資遮罩後交給 GPT-4o-mini"]
+    F --> G["程式核對引用與輸出"]
+    D --> H["風險分級、證據來源與行動建議"]
+    G --> H
+    E --> I["歷史案例參考"]
+    B --> J["24 題情境挑戰"]
+    J --> K["規則計分與弱點推薦"]
+    J --> L["教練選擇追問"]
+    K --> M[("SQLite 練習紀錄")]
+    M --> J
+```
+
+## 技術與分工
+
+| 技術 | 在專案中的用途 | 實作 |
+| --- | --- | --- |
+| HTML、CSS、JavaScript | 呈現查證依據、互動題目與學習進度 | [前端](xian-bie-hui/app/static) |
+| Python、Flask、SQLite | 處理請求、維持匿名工作階段並儲存作答紀錄 | [API 路由](xian-bie-hui/app/routes) |
+| 本機規則與政府開放資料 | 辨認先繳費等行為，比對可疑網域清單 | [行為規則](xian-bie-hui/app/services/signals.py) · [資料來源](xian-bie-hui/docs/DATA_SOURCES.md) |
+| 多語 MiniLM、FAISS | 把文字轉成向量，找出語意相近的歷史案例標題。相似案例僅作參考 | [檢索程式](xian-bie-hui/app/rag/retrieval.py) |
+| GPT-4o-mini | 依訊息上下文提出風險判斷、引用與理由，另可選擇教練追問 | [查證指令](xian-bie-hui/app/providers/configured.py) · [教練](xian-bie-hui/app/providers/coach.py) |
+| 引用檢查（Reflection） | 比對模型引用與遮罩後的原文，排除找不到或重複的引用 | [查證流程](xian-bie-hui/app/services/verify.py) |
+
+## 限制與反思
+
+- **查無紀錄仍有風險。** 清單更新有時間差，相似標題也無法證明是同一事件。介面需清楚區分直接命中的證據和歷史參考。
+- **引用正確仍可能解讀錯誤。** 程式可以核對文字是否存在，卻無法保證推論正確。下一輪可加入更多校園正常收費情境，用未參與調整的新題檢驗誤報與漏報。
+- **高分不等於學會。** 理由題以關鍵詞計分，尚未透過真人前後測驗證學習效果。後續可讓受測者在練習前後判讀不同的新情境。
+
+## 執行與驗證
+
+依 [資料建置說明](xian-bie-hui/data/README.md) 安裝套件並建立索引後，在儲存庫根目錄執行下列 Windows PowerShell 指令。
 
 ```powershell
 cd xian-bie-hui
 .venv\Scripts\python.exe preview.py
 ```
 
-開啟 [本機預覽](http://127.0.0.1:5074/) 即可體驗本機規則和情境挑戰。完整 AI 版需自行設定 .env 並執行 start-live.cmd，可能產生 API 費用。請用虛構訊息測試，避免輸入真實個資。
+開啟 [本機預覽](http://127.0.0.1:5074/) 即可試用本機規則與情境挑戰。完整 AI 版需依 [啟動說明](xian-bie-hui/README.md) 在本機設定 `.env`，再執行 `start-live.cmd`。模型呼叫可能產生費用，請使用虛構資料測試。
+
+在 `xian-bie-hui` 目錄可執行兩項離線驗證。
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests
+.venv\Scripts\python.exe -X utf8 -m experiments.check14_local
+```
+
+## AI 協作與佐證
+
+開發期間使用 Codex 協助規劃、程式實作、除錯、測試、實驗整理、簡報與本頁撰寫。網站執行時使用 GPT-4o-mini 的功能與限制見上方技術表。下列 Prompt 紀錄取自實驗程式，原始操作介面截圖與作者心得仍待補充。
+
+[AI 使用紀錄](xian-bie-hui/docs/AI_USAGE.md) · [模型 Prompt 與輸出](xian-bie-hui/submission/prompts.md) · [操作截圖](xian-bie-hui/submission/assets) · [自動化測試](xian-bie-hui/tests)
