@@ -38,8 +38,10 @@ Thumbs.db
 
 # Coursework exports, screenshots and archived previews
 /submission/*
-!/submission/tools/
-!/submission/README.md
+
+
 !/submission/assets/
 /docs/archive/
 
+
+!/submission/prompts.md

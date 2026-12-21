@@ -56,7 +56,7 @@ function Cover(){return <Sheet n={1} topic="政大 AI 課程期末專案">
  <p className="red" style={{fontWeight:700}}>練習自己查證，找出下一個可疑訊號</p><p>余萬崧　大同大學資訊工程學系</p></div>
  <img src={seal} style={{width:800}} alt="先查證"/></div>
  <div className="row" style={{borderTop:'2px solid',paddingTop:33}}>
- <a href={repo}>GitHub 專案原始碼</a></div>
+ <a href="https://www.youtube.com/watch?v=QOxilO64qUI" style={{marginRight:80}}>YouTube 操作示範</a><a href={repo}>GitHub 專案原始碼</a></div>
  </Sheet>}
 function Goal(){return <Sheet n={2} topic="專案目的" source="《先別匯！》訊息查證首頁">
  <h2 style={{marginBottom:22}}>讓大學生把每次查證變成一次判斷練習</h2>

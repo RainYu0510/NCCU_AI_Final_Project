@@ -1,0 +1,5 @@
+/.vscode/
+/anti-fraud-slides/output/pdf/*.zip
+/anti-fraud-slides/output/pdf/rehearsal.html
+/anti-fraud-slides/output/pdf/goal.png
+/anti-fraud-slides/node_modules/
